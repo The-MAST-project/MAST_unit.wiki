@@ -11,8 +11,8 @@ The examples are annotated with `# comments`, which are not part of the produced
 When the **`UnitServer`** is started, before the unit's startup procedure has been called and before the unit has been connected the status would be:
 ```javascript
 {
-  "power": {                                    # the power subsystem, by power-socket
-    "sockets": [
+  "power": {                                    # the 'power' subsystem
+    "sockets": [                                # list of 'power' sockets
       {
         "name": "Mount",                        # the socket's common name
         "state": 0,                             # the numeric state value (0 - OFF, 1 - ON)
