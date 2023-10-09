@@ -7,6 +7,6 @@ This is the home of the Unit subsystem of the MAST project, which includes:
 * Enclosure control
 * Networking elements.
 
-The project is developed by the _Department of Particle Physics and Astrophysic_ of the **_Weizmann Institute for Science_**.
+The project is developed by the _Department of Particle Physics and Astrophysics_ of the **_Weizmann Institute for Science_**.
 
 This **MAST Unit** wiki accompanies the development of various hardware and software components that control each of the project's twenty units.
