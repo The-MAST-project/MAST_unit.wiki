@@ -1,4 +1,4 @@
-# The MAST Unit
+# [The MAST Unit](https://github.com/blumzi/MAST_unit/wiki#welcome-to-the-mast_unit-wiki)
 Components
 * [Computers](high_level_design#computers-and-their-roles)
 * [Software](https://github.com/blumzi/MAST_unit/wiki/high_level_design#software-components-responsibilities-and-provenance)
