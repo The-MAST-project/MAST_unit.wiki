@@ -25,10 +25,14 @@ At this stage we recognize two types of computers:
 # Software components, responsibilities and provenance
 This wiki discusses only the software running on the **`unit-pc`** computers. The software on the **`control-pc`** is left to further discussions.
 
-The unit control code is developed and deployed by the Weizmann Institute, on each one of the twenty **`mast01`** to **`mast20`** computers (**`unit-pcs`**). 
+## High level control
+The high-level unit control is performed by code developed and deployed by the Weizmann Institute (**_WIS_**), on each one of the twenty **`mast01`** to **`mast20`** computers (**`unit-pcs`**). 
 
-The unit control code will be accessible via the **`Unit-Api`** provided by the RESTful UnitServer running on each **`unit-pc`**. 
+The **`unit`** control code will be accessible via the **`Unit-Api`** provided by the RESTful UnitServer running on each **`unit-pc`**.
 
+The **`unit`** code uses low-level software (see below) to actually control the hardware.
+
+## Low level control
 The general intention is to use, as much as possible, third-party software components from the hardware suppliers for the low-level control of the hardware, as follows: 
 
 | Subsystem | Provider/Model | Software | Software provenance |
@@ -36,6 +40,6 @@ The general intention is to use, as much as possible, third-party software compo
 | Mount | PlaneWave/L-550 | PWI4 API, L550 ASCOM driver | PlaneWave |
 |Focuser| PlaneWave/Hedrick|PWI4 API, Hedrick ASCOM driver | PlaneWave | 
 |Fiber coupler stage|Standa/8MT167-25LS-men1|Standa SDK, WIS driver| Standa, WIS|
-|Acquisition/Guide Camera|ZWO/QHY|ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver| 
-|Mirror Covers||PlaneWave|PlaneWave ASCOM driver|
-|IPS (Internet Power Switch)||Digital Loggers Inc|DLI web API| 
+|Acquisition/Guide Camera|ZWO/QHY ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver|ZWO| 
+|Mirror Covers|PlaneWave|PlaneWave ASCOM driver|PlaneWave|
+|IPS (Internet Power Switch)|Digital Loggers Inc|DLI web API| DLI |
