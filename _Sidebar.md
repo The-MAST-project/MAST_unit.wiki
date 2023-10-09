@@ -16,3 +16,5 @@ The UnitApi
 * [Responses](https://github.com/blumzi/MAST_unit/wiki/The-Unit-Api#unitapi-responses)
 * [Statuses](https://github.com/blumzi/MAST_unit/wiki/unitapi-status#the-unitapi-status)
 * [Theory of operation](https://github.com/blumzi/MAST_unit/wiki/The-Unit-Api#theory-of-operation)
+
+[Unit configuration](https://github.com/blumzi/MAST_unit/wiki/Unit-configuration#unit-configuration)
