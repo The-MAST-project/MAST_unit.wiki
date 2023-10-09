@@ -43,3 +43,27 @@ The general intention is to use, as much as possible, third-party software compo
 |Acquisition/Guide Camera|ZWO/QHY ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver|ZWO| 
 |Mirror Covers|PlaneWave|PlaneWave ASCOM driver|PlaneWave|
 |IPS (Internet Power Switch)|Digital Loggers Inc|DLI web API| DLI |
+
+# Project stages 
+
+## Development  
+
+The low-level subsystems (power, stage, covers, focuser, camera, mount, etc.) will be addressable.  The goal will be to test various scenarios and integrate them into the **`UnitApi`**.
+
+We will develop full strategies for packaging and deploying the software on each-and-every of the **`unit-pcs`**. 
+
+## Commissioning  
+
+We will commission many telescopes (and respective **`unit-pcs`**) in a well-defined and preferably fully automated manner.  We will use additional software packages for: 
+
+* Polar alignment of the telescopes 
+
+* Generation of a per-unit pointing model. 
+
+ 
+
+## Production  
+
+* Only the high-level **`UnitApi`** will be accessible via the **`UnitServer`**.  The low-level controls will be hidden. 
+* All logical operations needed for science-mode operation will be integrated into the **`UnitApi`**.
+* The facility controlling software (planning, scheduling, security, environment monitoring, etc.) will be developed and running on the **`control-pc`**. This controlling software will address the *8`unit-pcs`** via the **`UnitApi`**. 
