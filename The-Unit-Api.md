@@ -46,3 +46,20 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 * The `Result` field can be either empty (`null`) or contain the method's result formatted as a `JSON` structure or scallar. It should be ignored when the `Error` field (see below) is not empty.
 * The `Error` field will usually be empty (`null`) on method success.  On method failure it will contain a string detailing the error that occured.
 * The `Status` field will always contain a `JSON` formatted structure that details the unit's and its subsystems' status.  For further details and examples see [here](unitapi-status).
+
+## Theory of operation
+Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface shold adhere to the following scenario:
+1. Make it operational
+  * If the unit is not operational, try to make it operational by calling the `startup` method
+  * Repeatedly get the unit's status until it becomes operational (`Status.is_operational` is **`true`**) or times out
+  * If the unit does not become operational, use the list of `Status.reasons` to report what's wrong
+2. Do your thing, step-by-step
+  * Call the relevant unit method and check the returned `Error` field.
+    * If `Error` is empty, the method succeeded
+    * If `Error` is not empty, decide whether to try again or give up
+  * If the method succeeded, it may have triggered-up one or more activities within the unit
+    * Periodically get the unit's status and check that the activities ended (`Status.activities` is zero).
+    * If an activity takes too long (e.g. `startup` takes more than 5 minutes), call the unit's `abort` method.
+3. Perform the next step
+4. At any given time get the unit's `status` to see what's going on
+5. At end-of-observing-session (e.g. due to dawn or bad weather), call the unit's `shutdown` method.
