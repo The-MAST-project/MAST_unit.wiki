@@ -35,14 +35,14 @@ The **`unit`** code uses low-level software (see below) to actually control the 
 ## Low level control
 The general intention is to use, as much as possible, third-party software components from the hardware suppliers for the low-level control of the hardware, as follows: 
 
-| Subsystem | Provider/Model | Software | Software provenance |
-|-----------|----------------|----------|---------------------|
-| Mount | PlaneWave/L-550 | PWI4 API, L550 ASCOM driver | PlaneWave |
-|Focuser| PlaneWave/Hedrick|PWI4 API, Hedrick ASCOM driver | PlaneWave | 
-|Fiber coupler stage|Standa/8MT167-25LS-men1|Standa SDK, WIS driver| Standa, WIS|
-|Acquisition/Guide Camera|ZWO/QHY ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver|ZWO| 
-|Mirror Covers|PlaneWave|PlaneWave ASCOM driver|PlaneWave|
-|IPS (Internet Power Switch)|Digital Loggers Inc|DLI web API| DLI |
+| Subsystem | Provider|Model | Software | Software provenance |
+|-----------|--------|--------|----------|---------------------|
+| Mount | PlaneWave|L-550 | PWI4 API, L550 ASCOM driver | PlaneWave |
+|Focuser| PlaneWave|Hedrick|PWI4 API, Hedrick ASCOM driver | PlaneWave | 
+|Fiber coupler stage|Standa|8MT167-25LS-men1|Standa SDK, WIS driver| Standa, WIS|
+|Acquisition/Guide Camera|ZWO/QHY|ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver|ZWO| 
+|Mirror covers|PlaneWave||PlaneWave ASCOM driver|PlaneWave|
+|Internet Power Switch (IPS)|Digital Loggers Inc||DLI web API| DLI |
 
 # Project stages 
 
@@ -66,4 +66,4 @@ We will commission many telescopes (and respective **`unit-pcs`**) in a well-def
 
 * Only the high-level **`UnitApi`** will be accessible via the **`UnitServer`**.  The low-level controls will be hidden. 
 * All logical operations needed for science-mode operation will be integrated into the **`UnitApi`**.
-* The facility controlling software (planning, scheduling, security, environment monitoring, etc.) will be developed and running on the **`control-pc`**. This controlling software will address the *8`unit-pcs`** via the **`UnitApi`**. 
+* The facility controlling software (planning, scheduling, security, environment monitoring, etc.) will be developed and running on the **`control-pc`**. This controlling software will address the **`unit-pcs`** via the **`UnitApi`**. 
