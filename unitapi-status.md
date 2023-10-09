@@ -1,6 +1,11 @@
 # The **`UnitApi`** status
 
-All **`UnitApi`** methods report the unit's current status in a `JSON` formatted structure, as in the examples below.
+All the **`UnitApi`** methods report the unit's current status in a `JSON` formatted structure, in their `Response.Status` field, as in the examples below.
+
+A unit's status can be also explicitly be retrieved by calling the unit's `status` method, as in:
+```
+wget -O - -o /dev/null http://mast01:8000/mast/api/v1/unit/status
+```
 
 The data reflects the unit's and its subsystems' status at a given point-in-time.  It is fully time-stamped so the caller can ascertain its relevance.
 
