@@ -28,7 +28,7 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ```
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
-## Requirements
+## Functionality
 |Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|:-|-|
 |mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
@@ -37,9 +37,9 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 |mast-cu-004|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
 |mast-cu-005|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
 
-Notes:
-* High level apis by the unit
-* Low level by subsystems
+Functionality levels:
+* high: will be implemented by the **`UnitApi`**
+* low:  will be implemented by subsystems Api (TBD)
 
 ### startup
 ```python
