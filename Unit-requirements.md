@@ -29,13 +29,17 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
 ## Requirements
-|Id|**`UnitApi`** Method|Requirement|
-|-|-|:-|
-|1|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|
-|2|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|
-|3|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|
-|4|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|
-|5|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|
+|Id|**`UnitApi`** Method|Functionality|Level|
+|-|-|:-|-|
+|mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
+|mast-cu-002|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|high|
+|mast-cu-003|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|high|
+|mast-cu-004|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
+|mast-cu-005|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
+
+Notes:
+* High level apis by the unit
+* Low level by subsystems
 
 ### startup
 ```python
