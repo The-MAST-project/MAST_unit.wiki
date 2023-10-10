@@ -11,7 +11,7 @@ config
  |- unit01.yml
  |- unit02.yml
  |- ...
- |- unit20.yml
+ \- unit20.yml
 ```
 
 ## Software package
