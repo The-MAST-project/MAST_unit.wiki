@@ -29,8 +29,8 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
 ## Requirements
-|Id|Api Method|Requirement|
-|-|-|-|
+|Id|**`UnitApi`** Method|Requirement|
+|-|-|:-|
 |1|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|
 |2|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|
 |3|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|
@@ -56,7 +56,7 @@ Initiates a startup sequence in all the subsystems.  When the `StartingUp` activ
 * The covers will be open 
 * The focuser will be at the initial position
 
-If all the subsytems became operational, then the `is_operational` field will become **`True`**.
+If all the subsytems became operational, then the `is_operational` status field will become **`True`**.
 
 ### shutdown
 ```python
@@ -111,8 +111,9 @@ except UnitException as e:
 ```
 Slews the telescope to the provided coordinates.  The following `SkyCoordinates` will be implemented
 ```python
-SkyCoordinates.RaDec
-SkyCoordinates.AltAz
-SkyCoordinates.HaDec
+class SkyCoordinates(Enum):
+  RaDec = 1
+  AltAz = 2
+  HaDec = 3
 ```
 If the optional `timeout` parameter is provided (milliseconds, default: None), the slew will be aborted if not done within the specified number of milliseconds.
