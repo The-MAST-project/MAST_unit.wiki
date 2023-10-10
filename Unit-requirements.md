@@ -27,7 +27,7 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ```
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
-## Functionality
+## Functionalities
 |Group|Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|-|:-|-|
 |**Generic**|mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
