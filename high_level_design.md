@@ -4,7 +4,7 @@ This page details the requirements and high level design of the **MAST Unit** su
 
 At this stage we recognize two types of computers: 
 
-* **Controll computer** (one, server class) for the whole facility, named **`mast0`**, commonly known as **`control-pc`**, responsible for: 
+* **Control computer** (one, server class) for the whole facility, named **`mast0`**, commonly known as **`control-pc`**, responsible for: 
 
   * Controlling the instruments in the instruments-lab (cameras, stage, calibration lamps, etc.) 
 
