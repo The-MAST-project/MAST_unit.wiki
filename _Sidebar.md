@@ -16,7 +16,7 @@ The UnitApi
 * [Responses](https://github.com/blumzi/MAST_unit/wiki/The-Unit-Api#unitapi-responses)
 * [Statuses](https://github.com/blumzi/MAST_unit/wiki/unitapi-status#the-unitapi-status)
 * [Theory of operation](https://github.com/blumzi/MAST_unit/wiki/The-Unit-Api#theory-of-operation)
-* [Requirements](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mast-unit-requirements)
+* [Functionalities](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mast-unit-requirements)
   * [startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#startup)
   * [shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#shutdown)
   * [status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#status)
