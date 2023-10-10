@@ -116,4 +116,4 @@ class SkyCoordinates(Enum):
   AltAz = 2
   HaDec = 3
 ```
-If the optional `timeout` parameter is provided (milliseconds, default: None), the slew will be aborted if not done within the specified number of milliseconds.
+If the optional `timeout` parameter is provided (seconds, default: None), the slew will be aborted if not done within the specified number of seconds.
