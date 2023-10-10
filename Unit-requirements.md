@@ -21,7 +21,6 @@ with u = UnitApi(unitId = uid):
 
    print(f'Unit {u.id} is operational\n')
 ```
-  * All **`UnitApi`** calls return three values
 * Direct REST-ful calls to **`UnitServer`**
 ```
 wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
@@ -29,13 +28,14 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
 ## Functionality
-|Id|**`UnitApi`** Method|Functionality|Level|
-|-|-|:-|-|
-|mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
-|mast-cu-002|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|high|
-|mast-cu-003|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|high|
-|mast-cu-004|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
-|mast-cu-005|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
+|Group|Id|**`UnitApi`** Method|Functionality|Level|
+|-|-|-|:-|-|
+|**Generic**|mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
+||mast-cu-002|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|high|
+||mast-cu-003|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|high|
+||mast-cu-004|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
+|**Power**|||||
+|**Telescope**|mast-cu-005|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
 
 Functionality levels:
 * high: will be implemented by the **`UnitApi`**
