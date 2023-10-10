@@ -8,10 +8,10 @@ We propose the following hierarchy:
 ```
 config
  |- global.yml
- |- unit01.yml
- |- unit02.yml
+ |- mast01.yml
+ |- mast02.yml
  |- ...
- \- unit20.yml
+ \- mast20.yml
 ```
 
 ## Software package
