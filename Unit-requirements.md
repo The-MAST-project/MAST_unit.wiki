@@ -30,12 +30,14 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ## Functionalities
 |Group|Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|-|:-|-|
-|**Generic**|mast-cu-001|[startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
-||mast-cu-002|[shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|high|
-||mast-cu-003|[status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|high|
-||mast-cu-004|[abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
+|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/_new#startup)|Startup the unit, make it operational|high|
+||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/_new#shutdown)|Shutdown the unit|high|
+||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/_new#status)|Report the unit's status|high|
+||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/_new#abort)|Abort any in-progress activity|high|
 |**Power**|||||
-|**Telescope**|mast-cu-005|[slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
+|**Telescope**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
+|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/_new#expose)|Expose the guiding camera|low|
+|**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/_new#cover)|Open/close mirror cover|low|
 
 Functionality levels:
 * high: will be implemented by the **`UnitApi`**
@@ -43,12 +45,16 @@ Functionality levels:
 
 ### startup
 ```python
+from mast.api.unit import UnitApi, UnitActivities
+from mast.api import MastApiException
+
+unit = UnitApi(unitid = 17)
 try:
   st = unit.startup()
-except UnitApiException as e:
+except MastApiException as e:
   reportError(e)
 
-while is_active(st.activities, UnitActivities.StartingUp):
+while unit.is_active(UnitActivities.StartingUp):
   time.sleep(1000)
   st = unit.status()
 ```
@@ -64,12 +70,16 @@ If all the subsytems became operational, then the `is_operational` status field 
 
 ### shutdown
 ```python
+from mast.api.unit import UnitApi, UnitActivities
+from mast.api import MastApiException
+
+unit = UnitApi(unitid = 17)
 try:
   st = unit.shutdown()
-except UnitApiException as e:
+except MastApiException as e:
   reportError(e)
 
-while is_active(st.activities, UnitActivities.ShuttingDown):
+while unit.is_active(UnitActivities.ShuttingDown):
   time.sleep(1000)
   st = unit.status()
 ```
@@ -83,9 +93,13 @@ Initiates a shutdown sequence in all the subsystems.  When the `ShuttingDown` ac
 
 ### status
 ```python
+from mast.api.unit import UnitApi
+from mast.api import MastApiException
+
+unit = UnitApi(unitid = 17)
 try:
   st = unit.status()
-except UnitApiException as e:
+except MastApiExceptionas e:
   reportError(e)
 ```
 Returns a [UnitApi status](https://github.com/blumzi/MAST_unit/wiki/unitapi-status#the-unitapi-status).
@@ -106,11 +120,13 @@ Guidelines:
 
 ### slewToCoordinates
 ```python
-from mast.unit.api import SkyCoordinates
+from mast.api.mount import MountApi
+from mast.api import SkyCoordinates, MastApiException
 
+mount = MountApi(unitid = 17)
 try:
-  unit.slewToCoordinates(primary=12.345, secondary=23.456, coordType=SkyCoordinates.RaDec, timeout=20)
-except UnitException as e:
+  mount.slewToCoordinates(primary=12.345, secondary=23.456, coordType=SkyCoordinates.RaDec, timeout=20)
+except MastApiException as e:
   reportError(e)
 ```
 Slews the telescope to the provided coordinates.  The following `SkyCoordinates` will be implemented
@@ -121,3 +137,38 @@ class SkyCoordinates(Enum):
   HaDec = 3
 ```
 If the optional `timeout` parameter is provided (seconds, default: None), the slew will be aborted if not done within the specified number of seconds.
+
+### expose
+```python
+from mast.api.camera import CameraApi, CameraActivities
+from mast.api import MastApiException
+
+camera = CameraApi(unitid = 17)
+try:
+  path = camera.expose(seconds=20)
+  while camera.is_active(CameraActivities.Exposing)
+except MastApiException as e:
+  reportError(e)
+```
+Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)
+
+### cover
+```python
+from mast.api.cover import CoverApi, CoverActivities
+from mast.api import MastApiException
+
+cover = CoverApi(unitid = 17)
+try:
+  stat = cover.open()
+except MastApiException as e:
+  reportError(e)
+
+while cover.is_active(CoverActivities.Opening):
+  time.sleep(2000)
+print('cover is open')
+
+try:
+  stat = cover.close()
+except MastApiException as e:
+  reportError(e)
+```
