@@ -9,7 +9,7 @@ The required interfaces will be made available as:
 from mast.unit.api import UnitApi, UnitRc
 
 uid = 17
-with u = UnitApi(unitId = uid):
+with u = UnitApi(id = uid):
   rc,err,st = u.status()
   if not st.is_operational:
     rc,err,st = u.startup()
@@ -30,14 +30,17 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ## Functionalities
 |Group|Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|-|:-|-|
-|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstartup)|Startup the unit, make it operational|high|
+|**Unit**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstartup)|Startup the unit, make it operational|high|
 ||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitshutdown)|Shutdown the unit|high|
 ||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstatus)|Report the unit's status|high|
 ||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitabort)|Abort any in-progress activity|high|
+||mast-cu-005|[unit.solve](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitsolve)|Solve the sky position|high|
 |**Power**|||||
-|**Mount**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
-|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
-|**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
+|**Mount**|mast-cu-006|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
+|**Camera**|mast-cu-007|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
+|**Cover**|mast-cu-008|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
+|**Stage**|mast-cu-009|[stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements/_edit#stagemove)|Move stage to pre-defined position|low|
+
 
 Functionality levels:
 * high: will be implemented by the **`UnitApi`**
@@ -46,12 +49,12 @@ Functionality levels:
 ### unit.startup
 ```python
 from mast.api.unit import UnitApi, UnitActivities
-from mast.api import MastApiException
+from mast.api import ApiException
 
-unit = UnitApi(unitid = 17)
+unit = UnitApi(id = 17)
 try:
   st = unit.startup()
-except MastApiException as e:
+except ApiException as e:
   reportError(e)
 
 while unit.is_active(UnitActivities.StartingUp):
@@ -71,12 +74,12 @@ If all the subsytems became operational, then the `is_operational` status field 
 ### unit.shutdown
 ```python
 from mast.api.unit import UnitApi, UnitActivities
-from mast.api import MastApiException
+from mast.api import ApiException
 
-unit = UnitApi(unitid = 17)
+unit = UnitApi(id = 17)
 try:
   st = unit.shutdown()
-except MastApiException as e:
+except ApiException as e:
   reportError(e)
 
 while unit.is_active(UnitActivities.ShuttingDown):
@@ -94,12 +97,12 @@ Initiates a shutdown sequence in all the subsystems.  When the `ShuttingDown` ac
 ### unit.status
 ```python
 from mast.api.unit import UnitApi
-from mast.api import MastApiException
+from mast.api import ApiException
 
-unit = UnitApi(unitid = 17)
+unit = UnitApi(id = 17)
 try:
   st = unit.status()
-except MastApiExceptionas e:
+except ApiException as e:
   reportError(e)
 ```
 Returns a [UnitApi status](https://github.com/blumzi/MAST_unit/wiki/unitapi-status#the-unitapi-status).
@@ -121,17 +124,17 @@ Guidelines:
 ### mount.slewToCoordinates
 ```python
 from mast.api.mount import MountApi
-from mast.api import SkyCoordinates, MastApiException
+from mast.api import CoordinateTypes, ApiException
 
-mount = MountApi(unitid = 17)
+mount = MountApi(id  = 17)
 try:
-  mount.slewToCoordinates(primary=12.345, secondary=23.456, coordType=SkyCoordinates.RaDec, timeout=20)
-except MastApiException as e:
+  mount.slewToCoordinates(primary=12.345, secondary=23.456, coordType=CoordinateTypes.RaDec, timeout=20)
+except ApiException as e:
   reportError(e)
 ```
-Slews the telescope to the provided coordinates.  The following `SkyCoordinates` will be implemented
+Slews the telescope to the provided coordinates.  The following `CoordinateTypes` will be implemented
 ```python
-class SkyCoordinates(Enum):
+class CoordinateTypes(Enum):
   RaDec = 1
   AltAz = 2
   HaDec = 3
@@ -141,14 +144,14 @@ If the optional `timeout` parameter is provided (seconds, default: None), the sl
 ### camera.expose
 ```python
 from mast.api.camera import CameraApi, CameraActivities
-from mast.api import MastApiException
+from mast.api import ApiException
 
-camera = CameraApi(unitid = 17)
+camera = CameraApi(id = 17)
 try:
   path = camera.expose(seconds=20)
   while camera.is_active(CameraActivities.Exposing)
     time.sleep(2000)
-except MastApiException as e:
+except ApiException as e:
   reportError(e)
 ```
 Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)
@@ -156,12 +159,12 @@ Starts an exposure of the guiding camera to the sky.  Returns the full path of t
 ### cover.open/close
 ```python
 from mast.api.cover import CoverApi, CoverActivities
-from mast.api import MastApiException
+from mast.api import ApiException
 
-cover = CoverApi(unitid = 17)
+cover = CoverApi(id = 17)
 try:
   stat = cover.open()
-except MastApiException as e:
+except ApiException as e:
   reportError(e)
 
 while cover.is_active(CoverActivities.Opening):
@@ -170,6 +173,60 @@ print('cover is open')
 
 try:
   stat = cover.close()
-except MastApiException as e:
+except ApiException as e:
   reportError(e)
 ```
+
+### stage.move
+```python
+from mast.api.stage import StageApi, StageActivities, StagePositions
+from mast.api import ApiException
+
+stage = StageApi(id = 17)
+try:
+  path = stage.move(StagePositions.Image)
+  while stage.is_active(StageActivities.Moving)
+    time.sleep(2000)
+except ApiException as e:
+  reportError(e)
+```
+The following stage positions will be defined:
+```python
+class StagePositions(Enum):
+  Image = 1
+  Science = 2
+```
+Initiates a stage movement to the specified stage position.
+
+**_Notes_**:
+* The stage encoder values for the stage positions are per-unit configuration.
+
+### unit.solve
+```python
+from mast.api.unit import UnitApi, UnitActivities
+from mast.api.stage import StagePositions
+from mast.api import 
+
+unit = UnitApi(id = 17)
+try:
+  unit.solve(position=StagePositions.Science, seconds=20, focus=True)
+except ApiException as e:
+  reportError(e)
+
+while unit.is_active(UnitActivities.Solving):
+  time.sleep(2000)
+
+stat = unit.status()
+if stat.solving.succeeded and not older(stat.solving.timestamp, 2):
+  ra = stat.solving.ra
+  dec = stat.solving.dec
+else:
+  print('failed or stale position solving')
+```
+Initiates an on-sky position solving sequence:  
+* Move the stage to the specified position, if not already there
+* If the mount is not already tracking, start tracking.
+* If the `focus` parameter is **`True`**, run a focus loop 
+* Take an exposure (for the specified amount of `seconds`)
+* Attempt to plate-solve (with mount coordinates as initial position)
+* If plate-solving succeeds, update status and time stamp. 
