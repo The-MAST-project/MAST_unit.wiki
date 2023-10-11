@@ -50,7 +50,8 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 * The `Status` field will always contain a `JSON` formatted structure that details the unit's and its subsystems' status.  For further details and examples see [here](unitapi-status).
 
 ## Theory of operation
-Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
+**Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? 
+* Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
 1. Make it operational
   * If the unit is not operational, try to make it operational by calling the `startup` method
   * Repeatedly get the unit's status until it becomes operational (`Status.is_operational` is **`true`**) or times out
