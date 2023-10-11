@@ -65,9 +65,9 @@ class CorrectionList:
 ||mast-cu-006|[unit.guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding)|Start/stop guiding|high|
 ||mast-cu-007|[unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)|Start/stop acquiring a target|high|
 ||mast-cu-008|[unit.corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitcorrections)|Get the unit's corrections list|high|
-|**Power**|mast-cu-009|[power.turn_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturnon)|Turns a power socket ON|low|
-||mast-cu-010|[power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturnoff)|Turns a power socket OFF|low|
-||mast-cu-011|[power.is_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerison)|Gets a power socket's state|low|
+|**Power**|mast-cu-009|[power.turn_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_on)|Turns a power socket ON|low|
+||mast-cu-010|[power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_off)|Turns a power socket OFF|low|
+||mast-cu-011|[power.is_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#poweris_on)|Gets a power socket's state|low|
 |**Mount**|mast-cu-012|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
 |**Camera**|mast-cu-013|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
 |**Cover**|mast-cu-014|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
