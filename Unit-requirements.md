@@ -291,7 +291,7 @@ while unit.is_active(UnitActivities.Guiding):
 * The unit's `status.is_guiding` will be **`True`** while guiding and **`False`** otherwise.
 * The unit's `status.corrections_id` will always contain the id of the latest _corrections-list_ (initially **`None`**)
 
-### unit.aquisition
+### unit.acquisition
 The unit will implement `start_acquisition` and `stop_acquisition` methods
 
 
