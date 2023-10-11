@@ -25,6 +25,7 @@ The UnitApi
   * [unit.guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding)
   * [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)
   * [unit.corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitcorrections)
+  * [unit.focus](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitfocus)
   * [mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)
   * [camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)
   * [cover.openclose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)
