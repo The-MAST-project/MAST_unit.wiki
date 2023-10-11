@@ -51,6 +51,7 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 
 ## Theory of operation
 **Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? 
+
 Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
 1. Make it operational
   * If the unit is not operational, try to make it operational by calling the `startup` method
