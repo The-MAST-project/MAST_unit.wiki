@@ -27,19 +27,49 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ```
 * Optionally via a [Jupyter Notebook](https://jupyter.org/) interface
 
+## Corrections
+Whenever the unit is guiding it may perform mount corrections on one or both axes.
+* Whenever a guiding routine is initiated the unit will create a new _corrections-list_
+* This holds for both the [unit.guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding) and the [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition) functionalities
+* A _corrections-list_ will have:
+  * A unique id, allocated at the unit
+  * A list of corrections (see below)
+* The unit's status structure will contain the latest _corrections-list_ id (whether guiding has ended or not)
+* The unit will implement a method for retrieving a _corrections-list_ by its id.
+* The _corrections-list_ will be incorporated as a Table in the FITS header of each acquired spectrum.
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Correction:
+    __slots__ = ("ra", "dec", "time")
+    ra:   float|None         # RA correction
+    dec:  float|None         # DEC correction
+    time: datetime.datetime  # UTC
+
+@dataclass
+class CorrectionList:
+    id:   uint32
+    list: List[Correction]
+```
+
 ## Functionalities
-|Group|Id|**`UnitApi`** Method|Functionality|Level|
-|-|-|-|:-|-|
+|Group|Id|Functionality|Description|Level|
+|-|-|:-|:-|-|
 |**Unit**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstartup)|Startup the unit, make it operational|high|
 ||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitshutdown)|Shutdown the unit|high|
 ||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstatus)|Report the unit's status|high|
 ||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitabort)|Abort any in-progress activity|high|
 ||mast-cu-005|[unit.solve](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitsolve)|Solve the sky position|high|
+||mast-cu-006|[unit.guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding)|Start/stop guiding|high|
+||mast-cu-007|[unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)|Start/stop acquiring a target|high|
+||mast-cu-008|[unit.corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitcorrections)|Get the unit's corrections list|high|
 |**Power**|||||
-|**Mount**|mast-cu-006|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
-|**Camera**|mast-cu-007|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
-|**Cover**|mast-cu-008|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
-|**Stage**|mast-cu-009|[stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements/_edit#stagemove)|Move stage to pre-defined position|low|
+|**Mount**|mast-cu-009|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
+|**Camera**|mast-cu-010|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
+|**Cover**|mast-cu-011|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
+|**Stage**|mast-cu-012|[stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements/_edit#stagemove)|Move stage to pre-defined position|low|
 
 
 Functionality levels:
@@ -216,7 +246,7 @@ while unit.is_active(UnitActivities.Solving):
   time.sleep(2000)
 
 stat = unit.status()
-if stat.solving.succeeded and not older(stat.solving.timestamp, 2):
+if stat.solving.succeeded and not stale(stat.solving.timestamp, 2):
   seq_id = stat.solving.seq_id         # incremented at the unit for every new solving sequence
   ra = stat.solving.ra                 # the solved coordinates
   dec = stat.solving.dec
@@ -234,4 +264,36 @@ Initiates an on-sky position solving sequence:
 * If the `focus` parameter is **`True`**, run a focus loop 
 * Take an exposure (for the specified amount of `seconds`)
 * Attempt to plate-solve (with mount coordinates as initial position)
-* If plate-solving succeeds, update status and time stamp. 
+* If plate-solving succeeds, update status and time stamp.
+
+### unit.guiding
+The `unit` will implement `start_guiding` and `stop_guiding` methods.
+```python
+from mast.api.unit import UnitApi, UnitActivities
+
+unit = UnitApi(id = 17)
+try:
+  unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+except ApiException as e:
+  reportError(e)
+
+while not unit.is_active(UnitActivities.Guiding):
+  time.sleep(2000)  # wait for guiding to start
+
+# do some science, take spectra, etc.
+
+unit.stop_guiding()
+while unit.is_active(UnitActivities.Guiding):
+  time.sleep(1000)  # wait for the guiding to end
+```
+* The unit will allocate a new _corrections-list_, initiated with the supplied coordinates.
+* The unit will start guiding with sampling interval of `seconds`
+* The unit's `status.is_guiding` will be **`True`** while guiding and **`False`** otherwise.
+* The unit's `status.corrections_id` will always contain the id of the latest _corrections-list_ (initially **`None`**)
+
+### unit.aquisition
+The unit will implement `start_acquisition` and `stop_acquisition` methods
+
+
+### unit.corrections
+The unit will allow retrieving of a _corrections-list_
