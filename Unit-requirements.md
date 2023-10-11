@@ -360,7 +360,7 @@ or
 from mast.api.unit import UnitApi
 
 unit = UnitApi(id = 17)
-guiding_id = unit.start_acquisition(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+acquisition_id = unit.start_acquisition(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
 ...
 unit.stop_acquisition()
 corrections = unit.corrections(acquisition_id=acquisition_id)
