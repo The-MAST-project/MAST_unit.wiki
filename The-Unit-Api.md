@@ -7,7 +7,7 @@ It is implemented by the **`UnitServer`** software component that runs as a serv
 # Guidelines
 The **`UnitServer`**, running on **`mast01`** to **`mast20`** always listens and never initiates communications.
 
-**Sagi:** We should had here explanation about security. We are located behind a firewall, etc.
+''**Sagi:** We should had here explanation about security. We are located behind a firewall, etc.''
 
 The **`UnitServer`** exposes the **_`http://<address>:8000/mast/api/v1/<subsystem>/<method>/<parameters>`_** **URL**, where:
 * **_`<address>`_** is the computer's IP address or hostname (**`mast01`** to **`mast20`**)
@@ -50,7 +50,7 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 * The `Status` field will always contain a `JSON` formatted structure that details the unit's and its subsystems' status.  For further details and examples see [here](unitapi-status).
 
 ## Theory of operation
-**Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? 
+''**Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? ''
 
 Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
 1. Make it operational
