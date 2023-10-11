@@ -29,5 +29,8 @@ The UnitApi
   * [camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)
   * [cover.openclose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)
   * [stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#stagemove)
+  * [power.is_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#poweris_on)
+  * [power.turn_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_on)
+  * [power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_off)
 
 [Unit configuration](https://github.com/blumzi/MAST_unit/wiki/Unit-configuration#unit-configuration)
