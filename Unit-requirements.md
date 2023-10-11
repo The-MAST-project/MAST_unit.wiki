@@ -94,6 +94,8 @@ while unit.is_active(UnitActivities.StartingUp):
   time.sleep(1000)
   st = unit.status()
 ```
+<i>**Sagi:** Let's name the stage positions Spectra and Imaging (avoid science, as this might be confusing). When starting up and shutting down, the stage should be in Imaging position </i>
+
 Initiates a startup sequence in all the subsystems.  When the `StartingUp` activity ends:
 * The mount, camera, focuser, stage and covers will be powered up
 * The mount will be at the Home position 
