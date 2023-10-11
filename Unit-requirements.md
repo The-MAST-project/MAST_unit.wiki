@@ -30,20 +30,20 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ## Functionalities
 |Group|Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|-|:-|-|
-|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#startup)|Startup the unit, make it operational|high|
-||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#shutdown)|Shutdown the unit|high|
-||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#status)|Report the unit's status|high|
-||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#abort)|Abort any in-progress activity|high|
+|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-startup)|Startup the unit, make it operational|high|
+||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-shutdown)|Shutdown the unit|high|
+||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-status)|Report the unit's status|high|
+||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-abort)|Abort any in-progress activity|high|
 |**Power**|||||
-|**Mount**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#slewtocoordinates)|Slew mount to sky coordinates|low|
-|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#expose)|Expose the guiding camera|low|
+|**Mount**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mount-slewtocoordinates)|Slew mount to sky coordinates|low|
+|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#camera-expose)|Expose the guiding camera|low|
 |**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cover)|Open/close mirror cover|low|
 
 Functionality levels:
 * high: will be implemented by the **`UnitApi`**
 * low:  will be implemented by subsystems Api (TBD)
 
-### startup
+### unit.startup
 ```python
 from mast.api.unit import UnitApi, UnitActivities
 from mast.api import MastApiException
@@ -68,7 +68,7 @@ Initiates a startup sequence in all the subsystems.  When the `StartingUp` activ
 
 If all the subsytems became operational, then the `is_operational` status field will become **`True`**.
 
-### shutdown
+### unit.shutdown
 ```python
 from mast.api.unit import UnitApi, UnitActivities
 from mast.api import MastApiException
@@ -91,7 +91,7 @@ Initiates a shutdown sequence in all the subsystems.  When the `ShuttingDown` ac
 * The focuser will stay at its last position
 * The mount, camera, focuser, stage and covers will be powered down
 
-### status
+### unit.status
 ```python
 from mast.api.unit import UnitApi
 from mast.api import MastApiException
@@ -104,7 +104,7 @@ except MastApiExceptionas e:
 ```
 Returns a [UnitApi status](https://github.com/blumzi/MAST_unit/wiki/unitapi-status#the-unitapi-status).
 
-### abort
+### unit.abort
 ```python
 try:
   unit.abort()
@@ -118,7 +118,7 @@ Guidelines:
 * All hardware subsystems (mount, focuser, stage, camera, covers, etc.) will remain at their current position but stop whatever they were doing.
 * A `UnitActivities.Aborting` activity will be started.  It will end when all subsystems have aborted their pending activities.
 
-### slewToCoordinates
+### mount.slewToCoordinates
 ```python
 from mast.api.mount import MountApi
 from mast.api import SkyCoordinates, MastApiException
@@ -138,7 +138,7 @@ class SkyCoordinates(Enum):
 ```
 If the optional `timeout` parameter is provided (seconds, default: None), the slew will be aborted if not done within the specified number of seconds.
 
-### expose
+### camera.expose
 ```python
 from mast.api.camera import CameraApi, CameraActivities
 from mast.api import MastApiException
