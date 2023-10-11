@@ -6,7 +6,9 @@ It is implemented by the **`UnitServer`** software component that runs as a serv
 
 # Guidelines
 The **`UnitServer`**, running on **`mast01`** to **`mast20`** always listens and never initiates communications.
+
 **Sagi: We should had here explanation about security. We are located behind a firewall, etc.**.
+
 The **`UnitServer`** exposes the **_`http://<address>:8000/mast/api/v1/<subsystem>/<method>/<parameters>`_** **URL**, where:
 * **_`<address>`_** is the computer's IP address or hostname (**`mast01`** to **`mast20`**)
 * The IP port is always **`8000`**
