@@ -30,13 +30,13 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 ## Functionalities
 |Group|Id|**`UnitApi`** Method|Functionality|Level|
 |-|-|-|:-|-|
-|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-startup)|Startup the unit, make it operational|high|
-||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-shutdown)|Shutdown the unit|high|
-||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-status)|Report the unit's status|high|
-||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unit-abort)|Abort any in-progress activity|high|
+|**Generic**|mast-cu-001|[unit.startup](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstartup)|Startup the unit, make it operational|high|
+||mast-cu-002|[unit.shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitshutdown)|Shutdown the unit|high|
+||mast-cu-003|[unit.status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitstatus)|Report the unit's status|high|
+||mast-cu-004|[unit.abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitabort)|Abort any in-progress activity|high|
 |**Power**|||||
-|**Mount**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mount-slewtocoordinates)|Slew mount to sky coordinates|low|
-|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#camera-expose)|Expose the guiding camera|low|
+|**Mount**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
+|**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
 |**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cover)|Open/close mirror cover|low|
 
 Functionality levels:
