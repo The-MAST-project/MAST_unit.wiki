@@ -16,12 +16,11 @@ At this stage we recognize three types of computers:
 
     * Acquisition of scientific targets by controlling the **unit computers** (see below), analysis, storage and dissemination of results 
 
-* **Enclosure computers** (two standard pcs) a pc for each of the MAST enclosures controlling the infrastructure:
+* **Enclosure computers** (two, standard pcs), named **mastencl1** and **mastencl2**, controlling the infrastructure:
   * Rolling roof.
   * Lights.
   * air conditioning.
   * etc.
-
 
 * **Unit computers** (twenty, edge computer class), named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`unit-pc`** for such computers. 
 
