@@ -155,6 +155,8 @@ Guidelines:
 * This requirement implements an **_Emergency Button_** feature which can be activated when things go wrong or take too long.
 * All hardware subsystems (mount, focuser, stage, camera, covers, etc.) will remain at their current position but stop whatever they were doing.
 * A `UnitActivities.Aborting` activity will be started.  It will end when all subsystems have aborted their pending activities.
+<i>**Sagi:** What is the status when Aborting ends? Idle?</i>
+
 
 ### mount.slewToCoordinates
 ```python
