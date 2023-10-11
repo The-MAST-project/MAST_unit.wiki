@@ -21,6 +21,10 @@ The UnitApi
   * [shutdown](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#shutdown)
   * [status](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#status)
   * [abort](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#abort)
+  * [solve](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#solve)
+  * [guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#guiding)
+  * [acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#acquisition)
+  * [corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#corrections)
   * [slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#slewtocoordinates)
 
 [Unit configuration](https://github.com/blumzi/MAST_unit/wiki/Unit-configuration#unit-configuration)
