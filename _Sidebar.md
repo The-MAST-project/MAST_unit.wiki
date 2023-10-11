@@ -25,6 +25,6 @@ The UnitApi
   * [guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding)
   * [acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)
   * [corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitcorrections)
-  * [slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#slewtocoordinates)
+  * [slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)
 
 [Unit configuration](https://github.com/blumzi/MAST_unit/wiki/Unit-configuration#unit-configuration)
