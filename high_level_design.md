@@ -2,7 +2,7 @@ This page details the requirements and high level design of the **MAST Unit** su
 
 # Computers and their roles  
 
-At this stage we recognize two types of computers: 
+At this stage we recognize three types of computers: 
 
 * **Control computer** (one, server class) for the whole facility, named **`mast0`**, commonly known as **`control-pc`**, responsible for: 
 
@@ -10,15 +10,18 @@ At this stage we recognize two types of computers:
 
   * Controlling and gathering environmental information from weather stations, etc. 
 
-  * Controlling the infrastructure (rolling roof, lights, doors, security, air-conditioning, etc.) 
-
   * Coordination of: 
 
     * Startup/shutdown of the facility according to environmental conditions, availability of targets, etc. 
 
     * Acquisition of scientific targets by controlling the **unit computers** (see below), analysis, storage and dissemination of results 
 
- 
+* **Enclosure computers** (two standard pcs) a pc for each of the MAST enclosures controlling the infrastructure:
+  * Rolling roof.
+  * Lights.
+  * air conditioning.
+  * etc.
+
 
 * **Unit computers** (twenty, edge computer class), named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`unit-pc`** for such computers. 
 
