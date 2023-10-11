@@ -247,14 +247,12 @@ while unit.is_active(UnitActivities.Solving):
 
 stat = unit.status()
 if stat.solving.succeeded and not stale(stat.solving.timestamp, 2):
-  seq_id = stat.solving.seq_id         # incremented at the unit for every new solving sequence
-  ra = stat.solving.ra                 # the solved coordinates
+  ra  = stat.solving.ra                # the solved coordinates
   dec = stat.solving.dec
   corr = stat.solving.correction
-  if corr:                             # if not None, a mount correction was performed
-    corr_id = corr.id                  # incremented at the unit for every pointing correction
-    corr_ra = corr.ra                  # the ra corrections performed (int|None)
-    corr_dec = corr.dec                # the dec correction performed (int|None)
+  if corr:                             # if None, a mount correction is not needed
+    corr_ra = corr.ra                  # the ra  correction needed (float|None)
+    corr_dec = corr.dec                # the dec correction needed (float|None)
 else:
   print('failed or stale position solving')
 ```
@@ -264,7 +262,7 @@ Initiates an on-sky position solving sequence:
 * If the `focus` parameter is **`True`**, run a focus loop 
 * Take an exposure (for the specified amount of `seconds`)
 * Attempt to plate-solve (with mount coordinates as initial position)
-* If plate-solving succeeds, update status and time stamp.
+* If plate-solving succeeds, update `status.solving.success` and `stat.solving.timestamp`.
 
 ### unit.guiding
 The `unit` will implement `start_guiding` and `stop_guiding` methods.
@@ -273,7 +271,7 @@ from mast.api.unit import UnitApi, UnitActivities
 
 unit = UnitApi(id = 17)
 try:
-  unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+  guiding_id = unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
 except ApiException as e:
   reportError(e)
 
@@ -286,14 +284,83 @@ unit.stop_guiding()
 while unit.is_active(UnitActivities.Guiding):
   time.sleep(1000)  # wait for the guiding to end
 ```
-* The unit will allocate a new _corrections-list_, initiated with the supplied coordinates.
+Start guiding:
+* The unit will allocate:
+  * A new _guiding-id_ and a new directory for saving the guiding images
+  * A new _corrections-list_, initiated with the supplied coordinates.
 * The unit will start guiding with sampling interval of `seconds`
 * The unit's `status.is_guiding` will be **`True`** while guiding and **`False`** otherwise.
+* The unit's `status.guiding` will be a structure with:
+  * The _guiding-id_ as `status.guiding.id`
+  * The _corrections-list_ as `status.guiding.corrections`
 * The unit's `status.corrections_id` will always contain the id of the latest _corrections-list_ (initially **`None`**)
 
 ### unit.acquisition
-The unit will implement `start_acquisition` and `stop_acquisition` methods
+The unit will implement `start_acquisition` and `stop_acquisition` functionalities.
 
+```python
+from mast.api.unit import UnitApi, UnitActivities
+
+unit = UnitApi(id = 17)
+try:
+  acquisition_id, why_not = unit.start_acquisition(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+except ApiException as e:
+  reportError(e)
+
+if not acquisition_id:  # an acquisition could not be started
+  reportReason(why_not)
+
+while not unit.is_active(UnitActivities.Acquisition):
+  time.sleep(2000)  # wait for acquisition to start
+
+# do some science, take spectra, etc.
+
+unit.stop_acquisition()
+while unit.is_active(UnitActivities.Acquisition):
+  time.sleep(1000)  # wait for the acquisition to end
+```
+Start acquisition:
+* If the target is not observable, return false and the reason why it is not observable
+* The unit will allocate:
+  * A new unique _acquisition-id_.
+  * A directory for the guiding images taken on behalf of this _acquisition-id_ (the path name will include the _acquisition-id_)
+* Slew mount to target
+* Perform the `unit.solve(position=StagePositions.Image, seconds=20, focus=True)` functionality
+  * While fiber position is not within 0.5arcsec from the required position, correct the mount and repeat previous step
+* Perform the unit.solve(position=StagePositions.Science) functionality
+  * While fiber position is not within 0.3arcsec from the required position, correct the mount and repeat previous step
+* Perform `unit.start_guiding`
+* Set `unit.status.ready_for_spectra` to **`True`**
+
+Stop acquisition:
+* Perform `unit.stop_guiding`
+* Perform `mount.stop_tracking`
+* Perform `unit.solve(position=StagePositions.Image)`
+* Set `unit.status.ready_for_spectra` to **`False`**
 
 ### unit.corrections
-The unit will allow retrieving of a _corrections-list_
+The unit will allow retrieving of a _corrections-list_ for
+* An `acquisition_id` returned by `unit.start_acquisition`
+* A `guiding_id` returned by `unit.start_guiding`
+
+```python
+from mast.api.unit import UnitApi
+
+unit = UnitApi(id = 17)
+guiding_id = unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+...
+unit.stop_guiding()
+corrections = unit.corrections(guiding_id=guiding_id)
+```
+or
+
+```python
+from mast.api.unit import UnitApi
+
+unit = UnitApi(id = 17)
+guiding_id = unit.start_acquisition(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+...
+unit.stop_acquisition()
+corrections = unit.corrections(acquisition_id=acquisition_id)
+```
+The _corrections-list_ will be incorporated by the controlling software as a Table in the spectra's FITS header.
