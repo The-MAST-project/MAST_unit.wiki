@@ -65,13 +65,14 @@ class CorrectionList:
 ||mast-cu-006|[unit.guiding](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding)|Start/stop guiding|high|
 ||mast-cu-007|[unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)|Start/stop acquiring a target|high|
 ||mast-cu-008|[unit.corrections](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitcorrections)|Get the unit's corrections list|high|
-|**Power**|mast-cu-009|[power.turn_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_on)|Turns a power socket ON|low|
-||mast-cu-010|[power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_off)|Turns a power socket OFF|low|
-||mast-cu-011|[power.is_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#poweris_on)|Gets a power socket's state|low|
-|**Mount**|mast-cu-012|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
-|**Camera**|mast-cu-013|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
-|**Cover**|mast-cu-014|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
-|**Stage**|mast-cu-015|[stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements/_edit#stagemove)|Move stage to pre-defined position|low|
+||mast-cu-009|[unit.focus](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitfocus)|Focus|high|
+|**Power**|mast-cu-010|[power.turn_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_on)|Turns a power socket ON|low|
+||mast-cu-011|[power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_off)|Turns a power socket OFF|low|
+||mast-cu-012|[power.is_on](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#poweris_on)|Gets a power socket's state|low|
+|**Mount**|mast-cu-013|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#mountslewtocoordinates)|Slew mount to sky coordinates|low|
+|**Camera**|mast-cu-014|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cameraexpose)|Expose the guiding camera|low|
+|**Cover**|mast-cu-015|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#coveropenclose)|Open/close mirror cover|low|
+|**Stage**|mast-cu-016|[stage.move](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements/_edit#stagemove)|Move stage to pre-defined position|low|
 
 
 Functionality levels:
@@ -419,3 +420,9 @@ if not power_switch.is_on(Socket.Cover):
   except ApiException as e:
     reportError(e)
 ```
+
+### unit.focus
+* Slew to a nearest bright star (requires a custom catalogue of isolated bright sources of magnitudes 9 to 14). 
+* Perform `unit.solve(StagePosition.Image)` functionality
+  * If bright star not in center of field, apply correction and repeat
+* Perform `unit.autofocus` functionality
