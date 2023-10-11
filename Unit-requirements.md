@@ -205,7 +205,6 @@ Initiates a stage movement to the specified stage position.
 ```python
 from mast.api.unit import UnitApi, UnitActivities
 from mast.api.stage import StagePositions
-from mast.api import 
 
 unit = UnitApi(id = 17)
 try:
@@ -218,8 +217,14 @@ while unit.is_active(UnitActivities.Solving):
 
 stat = unit.status()
 if stat.solving.succeeded and not older(stat.solving.timestamp, 2):
-  ra = stat.solving.ra
+  seq_id = stat.solving.seq_id         # incremented at the unit for every new solving sequence
+  ra = stat.solving.ra                 # the solved coordinates
   dec = stat.solving.dec
+  corr = stat.solving.correction
+  if corr:                             # if not None, a mount correction was performed
+    corr_id = corr.id                  # incremented at the unit for every pointing correction
+    corr_ra = corr.ra                  # the ra corrections performed (int|None)
+    corr_dec = corr.dec                # the dec correction performed (int|None)
 else:
   print('failed or stale position solving')
 ```
