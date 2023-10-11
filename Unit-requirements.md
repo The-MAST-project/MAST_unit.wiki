@@ -37,7 +37,7 @@ wget -O - -o /dev/null http://mast07:8000/mast/api/v1/unit/status
 |**Power**|||||
 |**Telescope**|mast-cu-005|[mount.slewToCoordinates](https://github.com/blumzi/MAST_unit/wiki/_new#slewtocoordinates)|Slew telescope to sky coordinates|low|
 |**Camera**|mast-cu-006|[camera.expose](https://github.com/blumzi/MAST_unit/wiki/_new#expose)|Expose the guiding camera|low|
-|**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/_new#cover)|Open/close mirror cover|low|
+|**Cover**|mast-cu-007|[cover.open/close](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#cover)|Open/close mirror cover|low|
 
 Functionality levels:
 * high: will be implemented by the **`UnitApi`**
