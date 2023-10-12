@@ -42,4 +42,4 @@ Unit:
   Focuser:
     Optimal:         - p   # encoder value for the `Optimal` focus position (int)
 ```
-
+<i>**Sagi:** Stage: ImagePosition,SpectraPosition; Focuser: InitialPosition</i>
