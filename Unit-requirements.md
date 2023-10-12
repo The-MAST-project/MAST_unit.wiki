@@ -191,6 +191,7 @@ try:
 except ApiException as e:
   reportError(e)
 ```
+<i>**Sagi:** Is sleep in units of seconds? Should the sleep time be related to the exposure time+some_buffer ?<\i>
 Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)
 
 ### cover.open/close
@@ -233,6 +234,7 @@ class StagePositions(Enum):
   Image = 1
   Science = 2
 ```
+<i>**Sagi:** We should have Image=1;Spectroscopy=2;  Sleep time is in seconds? This should be related to stage speed and required travel + some_buffer</i>
 Initiates a stage movement to the specified stage position.
 
 **_Notes_**:
