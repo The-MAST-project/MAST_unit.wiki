@@ -272,6 +272,7 @@ Initiates an on-sky position solving sequence:
 * Take an exposure (for the specified amount of `seconds`)
 * Attempt to plate-solve (with mount coordinates as initial position)
 * If plate-solving succeeds, update `status.solving.success` and `stat.solving.timestamp`.
+<i>**Sagi: here is the coordinates reported by the solve (center of image) stored ? **</i>
 
 ### unit.guiding
 The `unit` will implement `start_guiding` and `stop_guiding` methods.
