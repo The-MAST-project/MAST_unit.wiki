@@ -1,4 +1,8 @@
-## Observation Unique ID
+## Unique Acquisition ID
+A separate storage area will be allocated on the **`unit-pc`** for each:
+* Target acquisition initiated by a call to `unit.acquire_target` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition))
+* Guiding session initiated by calling `unit.start_guiding` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition))
+
 Whenever a target is acquired by a specific unit ([unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)), the unit gets as parameters the following:
 * RA in HH:MM:SS.FF - The RA coordinate is that requested by the end user
 * DEC in DD:MM:SS.FF - The DEC Coordinate is that requested by the end user
