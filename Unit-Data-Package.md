@@ -1,7 +1,37 @@
-## Unique Acquisition ID
+# Storage management
+The storage on the **`unit-pc`** will be organized into **`storage-sessions`**.  Each such area will contain either a **`guiding-session`** or an **`acquisition-session`**.
+
+## Storage hierarchy
+The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYYY\MM\DD`** on each and every **_unit-pc_**.
+
+```
+   C:\MAST\YYYY\MM\DD\
+   |- acquisitions
+   |  |- acquisition-session-id1
+   |  |  |- corrections
+   |  |  |- solving-0.5arcsec
+   |  |  |  |- image#1
+   |  |  |  |- ...
+   |  |  |  |- image#N
+   |  |  |- solving-0.3arcsec
+   |  |  |  |- image#1
+   |  |  |  |- ...
+   |  |  |  |- image#M
+   |  |- ...
+   |  \- acquisition-session-idN
+   \- guidings
+      |- guiding-session-id1
+      |- ...
+      \- guiding-session-idN
+```
+
+The unit creates the **`TOP`** folder and two sub-folders
+* **`TOP\acquisitions`** - for the daily acquisitions and their logs
+* **`TOP\logs`** - for generic daily logs
+## Storage session IDs
 A separate storage area will be allocated on the **`unit-pc`** for each:
 * Target acquisition initiated by a call to `unit.acquire_target` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition))
-* Guiding session initiated by calling `unit.start_guiding` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition))
+* Guiding session initiated by calling `unit.start_guiding` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding))
 
 Whenever a target is acquired by a specific unit ([unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)), the unit gets as parameters the following:
 * RA in HH:MM:SS.FF - The RA coordinate is that requested by the end user
@@ -14,11 +44,6 @@ The unit creates a string which will be used both as a unique identifier of the 
 HH:MM:SS.FF_DD:MM:SS.FF_YYYYMMDD_XX
 ```
 
-The top folder for daily **MAST** storage (a.k.a **`TOP`**) is **`C:\MAST\YYYY\MM\DD`** on each and every **_unit-pc_**.
-
-The unit creates the **`TOP`** folder and two sub-folders
-* **`TOP\acquisitions`** - for the daily acquisitions and their logs
-* **`TOP\logs`** - for generic daily logs
 
 
 * The acquisition images taken when the stage is in imaging mode and later in spectroscopy mode. There can be more than one acquisition image, as we keep taking images until the target is less than 0.5arcsec from the fiber reference pixel.
