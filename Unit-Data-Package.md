@@ -1,14 +1,22 @@
 ## Observation Unique ID
-Whenever a target is acquired by a specific unit (<i>unit.acquisition</i>), the unit creates a new unique acquisition-id and a directory for the guiding images taken on behalf of this acquisition-id.
-The unique idea holds is comprised of the following:
-* RA in HH:MM:SS.XX The RA coordinate is that requested by the end user
-* DEC in DD:MM:SS.XX The DEC Coordinate is that requested by the end user
+Whenever a target is acquired by a specific unit ([unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)), the unit gets as parameters the following:
+* RA in HH:MM:SS.FF - The RA coordinate is that requested by the end user
+* DEC in DD:MM:SS.FF - The DEC Coordinate is that requested by the end user
 * Date in YYYYMMDD UT date
-* Target Number XX a running numerical value, equals 1 at the beginning of the night, and incrementing.
+* Target Number XX - A running numerical value, equals 1 at the beginning of the night, and incrementing.
 
-The overall time stamp looks as follows: <i>HH:MM:SS.XX_DD:MM:SS.XX_YYYYMMDD_XX</i>
+The unit creates a string which will be used both as a unique identifier of the acquisition and, for example, in file names.  The unique string is:
+```
+HH:MM:SS.FF_DD:MM:SS.FF_YYYYMMDD_XX
+```
 
-the library holds the following information:
+The top folder for daily **MAST** storage (a.k.a **`TOP`**) is **`C:\MAST\YYYY\MM\DD`** on each and every **_unit-pc_**.
+
+The unit creates the **`TOP`** folder and two sub-folders
+* **`TOP\acquisitions`** - for the daily acquisitions and their logs
+* **`TOP\logs`** - for generic daily logs
+
+
 * The acquisition images taken when the stage is in imaging mode and later in spectroscopy mode. There can be more than one acquisition image, as we keep taking images until the target is less than 0.5arcsec from the fiber reference pixel.
 * The guide images taken from the moment the guiding command as been issues.
 * A json file with a list of corrections from the time the guiding command was issued. 
