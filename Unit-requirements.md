@@ -282,7 +282,7 @@ from mast.api.unit import UnitApi, UnitActivities
 
 unit = UnitApi(id = 17)
 try:
-  guiding_id = unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s)
+  guiding_id = unit.start_guiding(ra=xx.xxxx, dec=yy.yyyy, seconds=s, acquisition_id=XX)
 except ApiException as e:
   reportError(e)
 
