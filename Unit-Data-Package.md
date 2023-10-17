@@ -29,7 +29,7 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
 ```
  C:\MAST\YYYY\MM\DD
    |- acquisitions                      # intermediate storage for the day's acquisitions
-   |  |- acquisition-session-id1        # for [unit.start_acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#method-unitstart_acquisition)
+   |  |- acquisition-session-id1
    |  |  |- solving-0.5arcsec           # coarse acquisition (to 0.5 arcsec)
    |  |  |  |- image#1
    |  |  |  |- ...
@@ -52,7 +52,8 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
    |
    |- guidings                          # intermediate storage for the day's guiding sessions (not for acquisition)
    |  |- guiding-session-id1            # for unit.start_guiding()
-   |  |     |- corrections
+   |  |     |- sequence                 # contains last-generated ID
+   |  |     |- corrections              # corrections (new_ra, new_dec, timestamp)
    |  |     |- image#1
    |  |     |- ...
    |  |     \- image#M
@@ -61,19 +62,16 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
    |  |    
    |  \- guiding-session-idN
    |
-   |- products
-   |  |- acquisition-session-id1.zip
+   |- products                          # produced at end of sessions
+   |  |- acquisition-session-id1.zip    # produced by unit.stop_acquisition
    |  |- ...
    |  |- acquisition-session-idN.zip
-   |  |- guiding-session-id1.zip
+   |  |- guiding-session-id1.zip        # produced by stop_guiding
    |  |- ...
    |  \- guiding-session-idM.zip
    |
-   \- log.txt
+   \- log.txt                           # running daily log
 ```
 
-The unit creates the **`TOP`** folder and two sub-folders
-* **`TOP\acquisitions`** - for the daily acquisitions and their logs
-* **`TOP\logs`** - for generic daily logs
-
-Once a command for release target is issued, the files in the directory compressed into a single zip file (tar ball ?), ready to being copies by the end-user (MAST0) ? 
+**_NOTES_**:
+* The products will be gathered and used by the controlling software on the **_control-pc_** (a.k.a. **_mast0_**).
