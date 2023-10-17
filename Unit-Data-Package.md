@@ -9,8 +9,9 @@ identified by their unique **session-id**.
 
 ## Session IDs
 Session IDs are strings with the following fields:
-
-| `origin`\_`ra`\_`dec`\_`time`\_`id`
+```
+origin_ra_dec_time_id
+```
 
 Where:
 |Field|start_acquisition(ra, dec, seconds=300, id)|start_guiding()|
@@ -30,6 +31,7 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
  C:\MAST\YYYY\MM\DD
    |- acquisitions                      # intermediate storage for the day's acquisitions
    |  |- acquisition-session-id1
+   |  |  |- session
    |  |  |- solving-0.5arcsec           # coarse acquisition (to 0.5 arcsec)
    |  |  |  |- image#1
    |  |  |  |- ...
@@ -53,6 +55,7 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
    |- guidings                          # intermediate storage for the day's guiding sessions (not for acquisition)
    |  |- guiding-session-id1            # for unit.start_guiding()
    |  |     |- sequence                 # contains last-generated ID
+   |  |     |- session
    |  |     |- corrections              # corrections (new_ra, new_dec, timestamp)
    |  |     |- image#1
    |  |     |- ...
@@ -70,8 +73,40 @@ The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYY
    |  |- ...
    |  \- guiding-session-idM.zip
    |
-   \- log.txt                           # running daily log
+   \- log.txt                           # daily running log
 ```
 
 **_NOTES_**:
 * The products will be gathered and used by the controlling software on the **_control-pc_** (a.k.a. **_mast0_**).
+
+## Theory of operation
+The acquisition and guiding sessions are initiated by the respective `start_acquisition` and `start_guiding` functions and ended by the respective `stop_acquisition` and `stop_guiding` functions.
+
+The `stop_...` functions will pack all the relevant intermediate files into the respective product files (one zip archive per session), containing:
+* For acquisition sessions: the sub-folders `solve-0.5arcsec`, `solve-0.3arcsec` and `guiding` in the session's folder.
+* For guiding sessions: the whole session's folder.
+
+At some point-in-time the products will be gathered and processed by the central controlling software running on **`mast0`**.
+
+## The `session` file
+Will contain information about the session, in JSON format:
+```javascript
+{
+  "Type": acquisition|guiding
+  "Start": timestamp,
+  "End": timestamp
+}
+```
+## The `corrections` file
+The `corrections` file contains all the mount corrections applied during the guiding phase.  This information will be used by the central software that produces the **MAST** spectra.
+
+The file contains text, split into lines.  Every line has three fields, as follows:
+```
+new-ra new-dec timestamp
+```
+where `new-ra` and `new-dec` are the coordinates after the correction.<br>
+The first line will contain:
+* For an acquisition session: the target coordinates as given to `unit.start_acquisition`
+* For a guiding session: the telescope coordinates when `unit.start_guiding` was called.
+
+The timestamp will have the `HH:MM:SS.FF` format.
