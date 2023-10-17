@@ -1,53 +1,79 @@
 # Storage management
-The storage on the **`unit-pc`** will be organized into **`storage-sessions`**.  Each such area will contain either a **`guiding-session`** or an **`acquisition-session`**.
+The storage on the **`unit-pc`** will be organized into **`session-areas`**.
 
+Each **`session-area`** will contain intermediate files for either:
+* a **`guiding-session`** (initiated by `unit.start_guiding`) or
+* an **`acquisition-session`** (initiated by `unit.start_acquisition`)
+
+identified by their unique **session-id**.
+
+## Session IDs
+Session IDs are strings with the following fields:
+
+| `origin`\_`ra`\_`dec`\_`time`\_`id`
+
+Where:
+|Field|start_acquisition(ra, dec, seconds=300, id)|start_guiding()|
+|-|:-|:-|
+|origin|**acquisition**|**guiding**|
+|ra|HH:MM:SS.FF (from _ra_ argument)|HH:MM:SS.FF (from telescope)|
+|dec|[+-]DD:MM:SS.FF (from _dec_ argument)|[+-]DD:MM:SS.FF (from telescope)|
+|time|YYYYMMDD (from system)|
+|id|NNN (from _id_ argument)|NNN (sequential, locally generated)|
+
+Examples:
+* `acquisition_13:21:10.45_-02:15:56.37_20231012_015`
+* `guiding_02:36:55.63_12:28:45.68_20240112_001`
 ## Storage hierarchy
 The top folder for **MAST** storage sessions (a.k.a **`TOP`**) is **`C:\MAST\YYYY\MM\DD`** on each and every **_unit-pc_**.
-
 ```
-   C:\MAST\YYYY\MM\DD\
-   |- acquisitions
-   |  |- acquisition-session-id1
-   |  |  |- corrections
-   |  |  |- solving-0.5arcsec
+ C:\MAST\YYYY\MM\DD
+   |- acquisitions                      # intermediate storage for the day's acquisitions
+   |  |- acquisition-session-id1        # for [unit.start_acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#method-unitstart_acquisition)
+   |  |  |- solving-0.5arcsec           # coarse acquisition (to 0.5 arcsec)
    |  |  |  |- image#1
    |  |  |  |- ...
-   |  |  |  |- image#N
-   |  |  |- solving-0.3arcsec
+   |  |  |  \- image#N
+   |  |  |
+   |  |  |- solving-0.3arcsec           # fine acquisition (to 0.3 arcsec)
    |  |  |  |- image#1
    |  |  |  |- ...
-   |  |  |  |- image#M
+   |  |  |  \- image#M
+   |  |  |
+   |  |  \- guiding
+   |  |     |- corrections              # corrections (new_ra, new_dec, timestamp)
+   |  |     |- image#1                  # images acquired for plate solving
+   |  |     |- ...
+   |  |     \- image#M
+   |  |   
    |  |- ...
+   |  |   
    |  \- acquisition-session-idN
-   \- guidings
-      |- guiding-session-id1
-      |- ...
-      \- guiding-session-idN
+   |
+   |- guidings                          # intermediate storage for the day's guiding sessions (not for acquisition)
+   |  |- guiding-session-id1            # for unit.start_guiding()
+   |  |     |- corrections
+   |  |     |- image#1
+   |  |     |- ...
+   |  |     \- image#M
+   |  |     
+   |  |- ...
+   |  |    
+   |  \- guiding-session-idN
+   |
+   |- products
+   |  |- acquisition-session-id1.zip
+   |  |- ...
+   |  |- acquisition-session-idN.zip
+   |  |- guiding-session-id1.zip
+   |  |- ...
+   |  \- guiding-session-idM.zip
+   |
+   \- log.txt
 ```
 
 The unit creates the **`TOP`** folder and two sub-folders
 * **`TOP\acquisitions`** - for the daily acquisitions and their logs
 * **`TOP\logs`** - for generic daily logs
-## Storage session IDs
-A separate storage area will be allocated on the **`unit-pc`** for each:
-* Target acquisition initiated by a call to `unit.acquire_target` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition))
-* Guiding session initiated by calling `unit.start_guiding` (see [unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitguiding))
-
-Whenever a target is acquired by a specific unit ([unit.acquisition](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#unitacquisition)), the unit gets as parameters the following:
-* RA in HH:MM:SS.FF - The RA coordinate is that requested by the end user
-* DEC in DD:MM:SS.FF - The DEC Coordinate is that requested by the end user
-* Date in YYYYMMDD UT date
-* Target Number XX - A running numerical value, equals 1 at the beginning of the night, and incrementing.
-
-The unit creates a string which will be used both as a unique identifier of the acquisition and, for example, in file names.  The unique string is:
-```
-HH:MM:SS.FF_DD:MM:SS.FF_YYYYMMDD_XX
-```
-
-
-
-* The acquisition images taken when the stage is in imaging mode and later in spectroscopy mode. There can be more than one acquisition image, as we keep taking images until the target is less than 0.5arcsec from the fiber reference pixel.
-* The guide images taken from the moment the guiding command as been issues.
-* A json file with a list of corrections from the time the guiding command was issued. 
 
 Once a command for release target is issued, the files in the directory compressed into a single zip file (tar ball ?), ready to being copies by the end-user (MAST0) ? 
