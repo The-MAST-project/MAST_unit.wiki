@@ -35,3 +35,7 @@ The UnitApi
   * [power.turn_off](https://github.com/blumzi/MAST_unit/wiki/Unit-requirements#powerturn_off)
 
 [Unit configuration](https://github.com/blumzi/MAST_unit/wiki/Unit-configuration#unit-configuration)
+[Unit storage management](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package#storage-management)
+* [Session IDs](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package#session-ids)
+* [Hierarchy](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package#storage-hierarchy)
+* [Theory](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package#theory-of-operation)
