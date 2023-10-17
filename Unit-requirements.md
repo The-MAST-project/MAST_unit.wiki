@@ -330,11 +330,18 @@ unit.stop_acquisition()
 while unit.is_active(UnitActivities.Acquisition):
   time.sleep(1000)  # wait for the acquisition to end
 ```
-Start acquisition:
-* If the target is not observable, return false and the reason why it is not observable
-* The unit will allocate:
-  * A new unique _acquisition-id_.
-  * A directory for the guiding images taken on behalf of this _acquisition-id_ (the path name will include the _acquisition-id_)
+#### Method `unit.start_acquisition`
+Syntax:
+```python
+unit.start_aquisition(target_ra, target_dec, seconds=300, acquisition_id)
+```
+Parameters:
+* **`acquisition_id`** - A unique ID supplied by the caller
+
+Theory of Operation:
+* If the target is not observable, return `false` and the reason why will be "not observable"
+* The **_acquisition_id_** parameter will be supplied by the caller
+* The unit will allocate a per-acquisition storage area on the local machine according to the [Storage Management](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package/_edit#storage-management) guidelines
 * Slew mount to target
 * Perform the `unit.solve(position=StagePositions.Image, seconds=20, focus=True)` functionality
   * While fiber position is not within 0.5arcsec from the required position, correct the mount and repeat previous step
@@ -343,11 +350,17 @@ Start acquisition:
 * Perform `unit.start_guiding`
 * Set `unit.status.ready_for_spectra` to **`True`**
 
-Stop acquisition:
+#### Method unit.stop_acquisition
+Syntax:
+```python
+unit.stop_acquisition()
+```
+Theory of operation:
 * Perform `unit.stop_guiding`
 * Perform `mount.stop_tracking`
 * Perform `unit.solve(position=StagePositions.Image)`
 * Set `unit.status.ready_for_spectra` to **`False`**
+* Perform end-of-acquisition as per 
 
 ### unit.corrections
 The unit will allow retrieving of a _corrections-list_ for
