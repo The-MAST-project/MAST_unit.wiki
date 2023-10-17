@@ -14,7 +14,7 @@ origin_ra_dec_time_id
 ```
 
 Where:
-|Field|start_acquisition(ra, dec, seconds=300, id)|start_guiding()|
+|Field|start_acquisition(ra, dec, seconds, id)|start_guiding()|
 |-|:-|:-|
 |origin|**acquisition**|**guiding**|
 |ra|HH:MM:SS.FF (from _ra_ argument)|HH:MM:SS.FF (from telescope)|
