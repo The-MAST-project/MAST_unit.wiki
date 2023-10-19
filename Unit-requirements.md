@@ -223,7 +223,7 @@ from mast.api import ApiException
 
 stage = StageApi(id = 17)
 try:
-  path = stage.move(StagePositions.Imaging)
+  path = stage.move(StagePositions.Image)
   while stage.is_active(StageActivities.Moving)
     time.sleep(2000)
 except ApiException as e:
@@ -232,7 +232,7 @@ except ApiException as e:
 The following stage positions will be defined:
 ```python
 class StagePositions(Enum):
-  Imaging = 1
+  Image = 1
   Spectra = 2
 ```
 <i>**Sagi:** We should have Image=1;Spectroscopy=2;  Sleep time is in seconds? This should be related to stage speed and required travel + some_buffer</i>
@@ -344,7 +344,7 @@ Theory of Operation:
 * The **_acquisition_id_** parameter will be supplied by the caller
 * The unit will allocate a per-acquisition storage area on the local machine according to the [Storage Management](https://github.com/blumzi/MAST_unit/wiki/Unit-Data-Package/_edit#storage-management) guidelines
 * Slew mount to target
-* Perform the `unit.solve(position=StagePositions.Imaging, seconds=20, focus=True)` functionality
+* Perform the `unit.solve(position=StagePositions.Image, seconds=20, focus=True)` functionality
   * While fiber position is not within 0.5arcsec from the required position, correct the mount and repeat previous step
 * Perform the unit.solve(position=StagePositions.Spectra) functionality
   * While fiber position is not within 0.3arcsec from the required position, correct the mount and repeat previous step
@@ -359,7 +359,7 @@ unit.stop_acquisition()
 Theory of operation:
 * Perform `unit.stop_guiding`
 * Perform `mount.stop_tracking`
-* Perform `unit.solve(position=StagePositions.Imaging)`
+* Perform `unit.solve(position=StagePositions.Image)`
 * Set `unit.status.ready_for_spectra` to **`False`**
 * Perform end-of-acquisition as per 
 
@@ -445,6 +445,6 @@ if not power_switch.is_on(Socket.Cover):
 
 ### unit.focus
 * Slew to a nearest bright star (requires a custom catalogue of isolated bright sources of magnitudes 9 to 14). 
-* Perform `unit.solve(StagePosition.Imaging)` functionality
+* Perform `unit.solve(StagePosition.Image)` functionality
   * If bright star not in center of field, apply correction and repeat
 * Perform `unit.autofocus` functionality
