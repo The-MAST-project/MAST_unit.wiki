@@ -36,10 +36,11 @@ Unit:
     Exposure:        - ms  # exposure time (milliseconds)
 
   Stage:
-    SkyPosition:     - p   # encoder value of the `Sky` position (int)
-    SciencePosition: - p   # encoder value of the `Science` position (int)
+    ImagePosition:   - p   # encoder value of taking positioning images (int)
+    SpectraPosition: - p   # encoder value for taking spectra (int)
 
   Focuser:
     Optimal:         - p   # encoder value for the `Optimal` focus position (int)
 ```
-<i>**Sagi:** Stage: ImagePosition,SpectraPosition; Focuser: InitialPosition</i>
+<i>**Sagi:** Stage: ImagePosition,SpectraPosition; Focuser: InitialPosition</i><br>
+**Arie**: Fixed
