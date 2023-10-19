@@ -92,7 +92,6 @@ except ApiException as e:
 
 while unit.is_active(UnitActivities.StartingUp):
   time.sleep(1000)
-  st = unit.status()
 ```
 <i>**Sagi:** Let's name the stage positions Spectra and Imaging (avoid science, as this might be confusing). When starting up and shutting down, the stage should be in Imaging position </i><br>
 **Arie**: Fixed
@@ -120,7 +119,6 @@ except ApiException as e:
 
 while unit.is_active(UnitActivities.ShuttingDown):
   time.sleep(1000)
-  st = unit.status()
 ```
 Initiates a shutdown sequence in all the subsystems.  When the `ShuttingDown` activity ends: 
 * The mount will be at the `Park` position 
