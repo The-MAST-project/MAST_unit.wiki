@@ -9,12 +9,17 @@ The **`UnitServer`**, running on **`mast01`** to **`mast20`** always listens and
 
 <i>**Sagi:** We should had here explanation about security. We are located behind a firewall, etc.</i>
 
+**Arie:** See below!
+
 The **`UnitServer`** exposes the **_`http://<address>:8000/mast/api/v1/<subsystem>/<method>/<parameters>`_** **URL**, where:
 * **_`<address>`_** is the computer's IP address or hostname (**`mast01`** to **`mast20`**)
 * The IP port is always **`8000`**
 * **_`<subsystem>`_** is one of `unit`, `mount`, `power`, `stage`, `camera`, `covers` and `planewave`
 * **_`<method>`_** is one of the methods exposed by the subsystem
 * **_`<parameters>`_** are the parameters required by the respective method
+
+# Security
+The whole **MAST** project is running behind the Institute's VPN.  Only persons or software within the Institute may access the project's server(s).
 
 # **`UnitApi`** URLs
 Here are some examples.
@@ -51,6 +56,7 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 
 ## Theory of operation
 <i>**Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? </i>
+
 **Arie**: Is it clearer now?
 
 Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
