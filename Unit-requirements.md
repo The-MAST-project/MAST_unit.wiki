@@ -195,7 +195,7 @@ except ApiException as e:
 Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)<br>
 **Arie**: `time.sleep` works with milliseconds<br>
 **Arie**: This sleep period is between checks if the camera is active, not total sleep after exposure<br>
-**Arie**: This is a low level exposure, not affiliated to an acquisition.  I changed it to be a user-supplied parameter.
+**Arie**: This is a low level exposure, not affiliated to an acquisition, so we don't have a specific place to put it.  I changed the `path` to be a user-supplied parameter.
 
 ### cover.open/close
 ```python
