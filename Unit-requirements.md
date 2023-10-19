@@ -156,7 +156,8 @@ Guidelines:
 * This requirement implements an **_Emergency Button_** feature which can be activated when things go wrong or take too long.
 * All hardware subsystems (mount, focuser, stage, camera, covers, etc.) will remain at their current position but stop whatever they were doing.
 * A `UnitActivities.Aborting` activity will be started.  It will end when all subsystems have aborted their pending activities.
-<i>**Sagi:** What is the status when Aborting ends? Idle?</i>
+<i>**Sagi:** What is the status when Aborting ends? Idle?</i><br>
+**Arie**: When there are no in-progress activities, that's the definition of Idle.
 
 
 ### mount.slewToCoordinates
@@ -186,14 +187,17 @@ from mast.api import ApiException
 
 camera = CameraApi(id = 17)
 try:
-  path = camera.expose(seconds=20)
+  camera.expose(seconds=20, path="where-to-put-it-and-how-to-name-it")
   while camera.is_active(CameraActivities.Exposing)
     time.sleep(2000)
 except ApiException as e:
   reportError(e)
 ```
 <i>**Sagi:** Is sleep in units of seconds? Should the sleep time be related to the exposure time+some_buffer ?<\i>
-Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)
+Starts an exposure of the guiding camera to the sky.  Returns the full path of the saved image file on the unit's computer (i.e. 17 in this example)<br>
+**Arie**: `time.sleep` works with milliseconds<br>
+**Arie**: This sleep period is between checks if the camera is active, not total sleep after exposure<br>
+**Arie**: This is a low level exposure, not affiliated to an acquisition.  I changed it to be a user-supplied parameter.
 
 ### cover.open/close
 ```python
@@ -274,7 +278,8 @@ Initiates an on-sky position solving sequence:
 * Attempt to plate-solve (with mount coordinates as initial position)
 * If plate-solving succeeds, update `status.solving.success` and `stat.solving.timestamp`.
 
-<i>**Sagi:** here is the coordinates reported by the solve (center of image) stored ?</i>
+<i>**Sagi:** here is the coordinates reported by the solve (center of image) stored ?</i><br>
+**Arie**: See in the code above `ra = stat.solving.ra` and `dec = stat.solving.dec`<br>
 
 ### unit.guiding
 The `unit` will implement `start_guiding` and `stop_guiding` methods.
