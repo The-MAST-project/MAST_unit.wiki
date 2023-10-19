@@ -8,7 +8,7 @@ At this stage we recognize three types of computers:
 
   * Controlling the instruments in the instruments-lab (cameras, stage, calibration lamps, etc.) 
 
-  * Controlling and gathering environmental information from weather stations, etc. 
+  * Controlling and gathering environmental information from weather stations, etc. __eran__: weather stations should be controlled via a different computer (in the storage or instruments room) - see below. All components will query this computer for information.
 
   * Coordination of: 
 
@@ -22,7 +22,9 @@ At this stage we recognize three types of computers:
   * air conditioning.
   * etc.
 
-* **Unit computers** (twenty, edge computer class), named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`unit-pc`** for such computers. 
+* __eran__ **Weather and safety computer** - 
+
+* **Unit computers** (twenty, edge computer class), named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`unit-pc`** for such computers. __eran__ dont call it unit, as there are other units in the system: mast-unit
 
 # Software components, responsibilities and provenance
 This wiki discusses only the software running on the **`unit-pc`** computers. The software on the **`control-pc`** is left to further discussions.
@@ -45,6 +47,8 @@ The general intention is to use, as much as possible, third-party software compo
 |Acquisition/Guide Camera|ZWO/QHY|ASI183M/QHY183M /ASI294MM/QHY294M|ZWO ASCOM driver|ZWO| 
 |Mirror covers|PlaneWave||PlaneWave ASCOM driver|PlaneWave|
 |Internet Power Switch (IPS)|Digital Loggers Inc||DLI web API| DLI |
+
+__eran__ I suggest specifying with the details all the functionality that is required for each component.
 
 # Project stages 
 
