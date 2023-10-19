@@ -51,19 +51,26 @@ All **`UnitApi`** method calls will respond with a `JSON` formatted structure, a
 
 ## Theory of operation
 <i>**Sagi:** I am not sure I agree. If I sent a command such as acquireTarget, and the unit is not operational, I do not want the system to automatically try and become operational. Is this what you have in mind ? </i>
+**Arie**: Is it clearer now?
 
 Any controlling software that wants to operate a **MAST** unit via its **`UnitApi`** interface should adhere to the following scenario:
-1. Make it operational
-  * If the unit is not operational, try to make it operational by calling the `startup` method
+
+**Start of observing-session**:
+* Make the unit operational
+  * If the unit is not already operational (check `Status.is_operational`), try to make it operational by calling the `unit.startup` method
   * Repeatedly get the unit's status until it becomes operational (`Status.is_operational` is **`true`**) or times out
   * If the unit does not become operational, use the list of `Status.reasons` to report what's wrong
-2. Do your thing, step-by-step
+
+**During observing-session** (after `Status.is_operational` is **`true`**)
+* Do your thing, step-by-step
   * Call the relevant unit method and check the returned `Error` field.
     * If `Error` is empty, the method succeeded
     * If `Error` is not empty, decide whether to try again or give up
   * If the method succeeded, it may have triggered-up one or more activities within the unit
     * Periodically get the unit's status and check that the activities ended (`Status.activities` is zero).
     * If an activity takes too long (e.g. `startup` takes more than 5 minutes), call the unit's `abort` method and wait for the unit to become Idle.
-3. Perform the next step
-4. At any given time get the unit's `status` to see what's going on
-5. At end-of-observing-session (e.g. due to dawn or bad weather), call the unit's `shutdown` method.
+  * Perform the next step
+  * At any given time get the unit's `status` to see what's going on
+
+**End of observing-session**
+* At end-of-observing-session (e.g. due to dawn or bad weather), call the `unit.shutdown` method.
