@@ -48,7 +48,7 @@ The general intention is to use, as much as possible, third-party software compo
 |Mirror covers|PlaneWave||PlaneWave ASCOM driver|PlaneWave|
 |Internet Power Switch (IPS)|Digital Loggers Inc||DLI web API| DLI |
 
-__eran__ I suggest specifying with the details all the functionality that is required for each component.
+__eran__ I suggest specifying with the details all the functionality that is required for each component. For example: Focuser: Connect, Alive, readPos, posHistory, moveAbs, moveRel
 
 # Project stages 
 
