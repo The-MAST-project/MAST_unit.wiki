@@ -40,7 +40,7 @@ Unit:
     SpectraPosition: - p   # encoder value for taking spectra (int)
 
   Focuser:
-    Optimal:         - p   # encoder value for the `Optimal` focus position (int)
+    InitialPosition: - p   # encoder value at the end of startup routine (int)
 ```
 <i>**Sagi:** Stage: ImagePosition,SpectraPosition; Focuser: InitialPosition</i><br>
 **Arie**: Fixed
