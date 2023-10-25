@@ -6,20 +6,18 @@ This section details the requirements for a MAST Unit software implementation.
 The required interfaces will be made available as:
 * Local **`UnitApi`** calls.  These calls will be internally transformed to REST-ful calls to the respective **`UnitServer`**.
 ```python
-from mast.unit.api import UnitApi, UnitRc
+from mast.unit.api import UnitApi
 
-uid = 17
-with u = UnitApi(id = uid):
-  rc,err,st = u.status()
+with u = UnitApi(id = 17):
+  st = u.status()
   if not st.is_operational:
-    rc,err,st = u.startup()
-    if rc == UnitRc.Success:
-       rc,err,st = u.status()
-       while not s.is_operational:  # timeout?
-         time.sleep(1000)
-         rc,err,st = u.status()
+    u.startup()
+    st = u.status()
+    while not st.is_operational:  # timeout?
+      time.sleep(1000)
+      st = u.status()
 
-   print(f'Unit {u.id} is operational\n')
+print(f'Unit {u.id} is operational\n')
 ```
 * Direct REST-ful calls to **`UnitServer`**
 ```
