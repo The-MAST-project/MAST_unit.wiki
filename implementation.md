@@ -274,7 +274,7 @@ The `Mount` class implements (as mandated by the `Component` class) a `status()`
 
 ## PowerSwitch
 
-This is our driver for the _Digital Logger Inc._ web power switches.  It uses our own fork of [this](https://github.com/dwighthubbard/python-dlipower/tree/master) public-domain repository
+This is our driver for the _Digital Logger Inc._ web power switches.  It uses our own [fork](https://github.com/blumzi/python-dlipower) of [this](https://github.com/dwighthubbard/python-dlipower/tree/master) public-domain repository
 
 The driver uses the [beautiful-soup](https://pypi.org/project/beautifulsoup4/) Python package to interact with the switch's web page.
 
