@@ -189,7 +189,7 @@ class Mount(Mastapi, Component, SwitchedPowerDevice, NetworkedDevice, AscomDispa
 
 
     def startup(self):
-        self.start_activity(StartingUp)
+        self.start_activity(MountActivities.StartingUp)
         if not self.is_on():
             self.power_on()
         self.find_home()
