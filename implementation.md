@@ -278,25 +278,28 @@ Query:
 
 $ wget -o /dev/null --no-proxy -O - http://mast01:8000/mast/api/v1/unit/focuser/status| jq
 ```
-Response:
+Response (annotated):
 ```python
 {
   "response": {
     "value": {
-      "powered": true,
-      "detected": true,
-      "connected": true,
-      "activities": 1,
-      "activities_verbal": "<FocuserActivities.Moving: 1>",
-      "operational": true,
-      "why_not_operational": [],
-      "was_shut_down": false,
-      "moving": false,
-      "lower_limit": 0,
-      "upper_limit": 30000,
-      "position": 5288,
-      "known_as_good_position": 15000,
-      "time_stamp": "2024-05-08T04:37:03.784804"
+      "powered": true,                                      #   self.power_status()
+
+      "detected": true,                                     # +--
+      "connected": true,                                    # |
+      "activities": 1,                                      # |
+      "activities_verbal": "<FocuserActivities.Moving: 1>", # | self.component_status()
+      "operational": true,                                  # |
+      "why_not_operational": [],                            # |
+      "was_shut_down": false,                               # +--
+
+      "moving": false,                                      # +--
+      "lower_limit": 0,                                     # |
+      "upper_limit": 30000,                                 # | focuser-specific status
+      "position": 5288,                                     # |
+      "known_as_good_position": 15000,                      # +--
+
+      "time_stamp": "2024-05-08T04:37:03.784804"            #   all statuses are time-stamped
     }
   }
 }
