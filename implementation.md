@@ -239,6 +239,38 @@ The class uses a timer to periodically check what's going on and whether any of 
         #
 ```
 
+The `Mount` class implements (as mandated by the `Component` class) a `status()` method:
+
+```python
+
+    def status(self) -> dict:
+        """
+        Returns the ``mount`` subsystem status
+        :mastapi:
+        """
+        ret = self.power_status() | self.ascom_status() | self.component_status()
+        ret |= {
+            'errors': self.errors,
+        }
+
+        if self.connected:
+            st = self.pw.status()
+            ret |= {
+              'tracking':       st.mount.is_tracking,
+              'slewing':        st.mount.is_slewing,
+              'axis0_enabled':  st.mount.axis0.is_enabled,
+              'axis1_enabled':  st.mount.axis1.is_enabled,
+              'ra_j2000_hours': st.mount.ra_j2000_hours,
+              'dec_j2000_degs': st.mount.dec_j2000_degs,
+              'ha_hours':       st.site.lmst_hours - st.mount.ra_j2000_hours,
+              'lmst_hours':     st.site.lmst_hours,
+              'fans':           True,  # TBD
+            }
+
+        time_stamp(ret)
+        return ret
+```
+
 
 ## PowerSwitch
 
