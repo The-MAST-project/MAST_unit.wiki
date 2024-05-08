@@ -271,6 +271,36 @@ The `Mount` class implements (as mandated by the `Component` class) a `status()`
         return ret
 ```
 
+A typical query/response (albeit for a `Focuser` component) would be:
+
+Query:
+```bash
+
+$ wget -o /dev/null --no-proxy -O - http://mast01:8000/mast/api/v1/unit/focuser/status| jq
+```
+Response:
+```python
+{
+  "response": {
+    "value": {
+      "powered": true,
+      "detected": true,
+      "connected": true,
+      "activities": 1,
+      "activities_verbal": "<FocuserActivities.Moving: 1>",
+      "operational": true,
+      "why_not_operational": [],
+      "was_shut_down": false,
+      "moving": false,
+      "lower_limit": 0,
+      "upper_limit": 30000,
+      "position": 5288,
+      "known_as_good_position": 15000,
+      "time_stamp": "2024-05-08T04:37:03.784804"
+    }
+  }
+}
+```
 
 ## PowerSwitch
 
