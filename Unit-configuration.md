@@ -5,7 +5,7 @@ We will have one configuration database per site, maintained on the site's contr
 
 We use the [MongoDB](https://www.mongodb.com/) database, chosen for being object-based thus mapping nicely to configuration maintenance.
 
-Below is a screen shot of the Compass management tool for MongoDB.
+Below is a screen shot of the Compass management tool for MongoDB, connected to the **`mast-wis-control`** machine.
 
 ![Configuration](https://github.com/The-MAST-project/MAST_unit/blob/master/images/mast-compass-screen.png)
 
