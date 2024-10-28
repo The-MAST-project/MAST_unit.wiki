@@ -29,7 +29,9 @@ At this stage we recognize three types of computers:
 
 * __eran__ **Weather and safety computer** - 
 
-* **Unit computers** (twenty, edge computer class), named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`mast-unit-pc`** for such computers.
+* **Unit computers** (edge computer class)
+  * Twenty at the Neot Smadar site, named **`mast01`** to **`mast20`**, each controlling one **MAST** unit.  We commonly use the term **`mast-unit-pc`** for such computers.
+  * One at the Weizmann site, named **`mastw`**, controlling the development/prototype unit at the Institute.
 
 # Software components, responsibilities and provenance
 This wiki discusses only the software running on the **`mast-unit-pc`** computers. The software on the **`mast-control-pc`** is left to further discussions.
