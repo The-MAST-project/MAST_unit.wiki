@@ -68,7 +68,7 @@ In order to access the **`<MAST-SHARE>`** from a Windows machine one needs to:
   * Toggle ON `Remember my credentials`
   * Press `OK`
 
-A new _File Explorer_ window will open with th econtents of the **`MAST-SHARE`**
+A new _File Explorer_ window will open with the contents of the **`MAST-SHARE`**
 
 ## Misc
 * [Weather/seeing](https://www.meteoblue.com/en/weather/outdoorsports/seeing/rehovot_israel_293725)
