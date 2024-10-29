@@ -79,6 +79,8 @@ A new _File Explorer_ window will open with the contents of the **`MAST-SHARE`**
 
 ### Fig 1 - Shutter control interface (the low-level window is currently required only for the closing of the shutters in the specific sequence and using the Jog Close.)
 
+<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/shutter_ctrl.png" width="310" height="466">
+
 
 ### Fig 2 - PWI4 interface
 
