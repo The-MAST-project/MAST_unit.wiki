@@ -80,16 +80,16 @@ A new _File Explorer_ window will open with the contents of the **`MAST-SHARE`**
 
 
 ### Fig 2 - PWI4 interface
-<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/PWI4-Interface.PNG" width="1338" height="843">
+<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/PWI4-Interface.PNG" width="1338">
 
 
 ### Fig 3 - FastAPI webpage
 <img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/Fast-API.PNG" width="1657">
 
 ### Fig 4 - PyCharm window
-<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/PyCharm.PNG" width="1652" height="965">
+<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/PyCharm.PNG" width="1652">
 
 ### Fig 5 - Outside light in the electricity cupboard
-<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/pergula_switch.JPG" width="567" height="425">
+<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/pergula_switch.JPG" width="567">
 
 
