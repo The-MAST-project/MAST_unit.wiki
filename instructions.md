@@ -84,7 +84,7 @@ A new _File Explorer_ window will open with the contents of the **`MAST-SHARE`**
 
 
 ### Fig 3 - FastAPI webpage
-<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/Fast-API.PNG" width="1657" height="804">
+<img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/Fast-API.PNG" width="1657">
 
 ### Fig 4 - PyCharm window
 <img src="https://github.com/The-MAST-project/MAST_unit/blob/master/images/PyCharm.PNG" width="1652" height="965">
