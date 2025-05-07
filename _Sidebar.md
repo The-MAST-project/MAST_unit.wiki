@@ -1,7 +1,7 @@
 # [The MAST Unit](https://github.com/blumzi/MAST_unit/wiki#welcome-to-the-mast_unit-wiki)
 Instructions
 * [Observing at Weizmann](https://github.com/blumzi/MAST_unit/wiki/instructions/weizmann)
-* [Unit comissioning](https://github.com/blumzi/MAST_unit/wiki/instructions/comissioning)
+* [Unit comissioning](https://github.com/blumzi/MAST_unit/wiki/comissioning)
 
 Components
 * [Computers](high_level_design#computers-and-their-roles)
