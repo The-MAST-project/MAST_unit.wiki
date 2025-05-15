@@ -18,6 +18,9 @@ A MAST unit for testing; scheduled for May 26/27
 * in the WFAST dome
 * on the WFAST pier (with adapter ring)
 
+![mast00 stuff for Neot Smadar](https://github.com/user-attachments/assets/9a8ac850-aa87-41a3-ad22-4b0be8add8a0)
+
+
 ## Unit components (Checklist)
 
 * Pier-Mount adapter
