@@ -24,6 +24,7 @@ A MAST unit for testing; scheduled for May 26/27
 ## Unit components (Checklist)
 
 * Pier-Mount adapter
+* Spare weights from mastw
 * Mount + OTA
 * Power switch (DLI)
 * Computer (fully installed) + power supply + electric cable
@@ -31,10 +32,13 @@ A MAST unit for testing; scheduled for May 26/27
 * Focuser, Stage, FCU, Camera (Stage+FCU+Camera calibrated in advance)
 * Cables:
   * Electricity:
-    * Power switch cable + 8 connecting cables (US to IL)
+    * Power switch cable (x1) + connecting cables (US to IL) (x8)
     * 12V extension cables for camera (x2)
   * USB:
-    * USB3 5m (active)
+    * USB3 5m (active) [**to be purchased**] (x1)
+    * USB 3.0 AtoB (x2)
+    * USB 2.0 AtoB (x2)
+  * Standa extension cable [**to be purchased**]
 * Tools:
   * Allen keys
   * Duct tape
