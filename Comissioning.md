@@ -50,12 +50,7 @@ A MAST unit for testing; scheduled for May 26/27
 ## Planned procedure
 
 ### Preparations
-![internal end of HA balancing bar](https://github.com/user-attachments/assets/613988eb-be5a-4af3-8212-cb3292e4218e)
-![internal view](https://github.com/user-attachments/assets/0b07f0d6-ab1e-46ed-8d05-703119ee18e5)
-![mount connections](https://github.com/user-attachments/assets/188ce005-dcce-452c-a18c-ffe50d53fb85)
-![mount sliding dovetail positioning](https://github.com/user-attachments/assets/6bc7f815-d0f8-4525-8030-1b2b0578f46e)
-![OTA balance point, on mount](https://github.com/user-attachments/assets/f189ca23-c762-4ee4-88cc-1209c5d4e8f9)
-![OTA balance point, on OTA](https://github.com/user-attachments/assets/929d43f2-4a11-4da4-819f-909bcdefe7ea)
+<!-- ![internal view](https://github.com/user-attachments/assets/0b07f0d6-ab1e-46ed-8d05-703119ee18e5) -->
 
 
 ### D-day (May 26/27)
@@ -63,5 +58,26 @@ A MAST unit for testing; scheduled for May 26/27
 * Transport to NS
 * Removal of FAST telescope from the dome (in cage)
 * Insertion of yellow cart into the dome, then Mount, then OTA (after its balancing outside)
-* On a flat level surface, balancing of the OTA (fully equipped besides cables), marking position on plate
+* Mount preparation (on the ground)
+  * Slide the whole body against the base
+    * Remove all bolts holding the mount body to the base.  Re-insert them after skipping one hole (see picture)
+    * Use ratchet with socket key.  Move all the way out (see picture below)
+
+![mount sliding dovetail positioning](https://github.com/user-attachments/assets/6bc7f815-d0f8-4525-8030-1b2b0578f46e)
+
+  * HourAngle balancing bar
+    * Slide out the whole bar.  The retaining ring needs to be flush against the internal end of the bar.
+    * **NOTE**: The weights will be mounted after the mount is on the pier.
+
+![internal end of HA balancing bar](https://github.com/user-attachments/assets/613988eb-be5a-4af3-8212-cb3292e4218e)
+
+* Marking the OTA balance point
+
+![OTA balance point, on mount](https://github.com/user-attachments/assets/f189ca23-c762-4ee4-88cc-1209c5d4e8f9)
+
+![OTA balance point, on OTA](https://github.com/user-attachments/assets/929d43f2-4a11-4da4-819f-909bcdefe7ea)
+
+* Internal mount connections
+
+![mount connections](https://github.com/user-attachments/assets/188ce005-dcce-452c-a18c-ffe50d53fb85)
 
