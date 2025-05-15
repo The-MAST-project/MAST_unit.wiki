@@ -14,7 +14,9 @@
 ### Camera placement (with gig)
 
 # mast00 assembly
-A MAST unit for testing in the FAST dome; scheduled for May 26/27)
+A MAST unit for testing; scheduled for May 26/27
+* in the WFAST dome
+* on the WFAST pier (with adapter ring)
 
 ## Unit components (Checklist)
 
@@ -23,15 +25,18 @@ A MAST unit for testing in the FAST dome; scheduled for May 26/27)
 * Power switch (DLI)
 * Computer (fully installed) + power supply + electric cable
 * Monitor, keyboard, mouse
-* Focuser, Stage, FCU, Camera (Stage+FCU calibrated in advance)
+* Focuser, Stage, FCU, Camera (Stage+FCU+Camera calibrated in advance)
 * Cables:
   * Electricity:
-    * Power switch cable + 8 connecting cables
-  * Communication:
+    * Power switch cable + 8 connecting cables (US to IL)
+    * 12V extension cables for camera (x2)
   * USB:
-    * USB3 5m
+    * USB3 5m (active)
 * Tools:
   * Allen keys
+* Stickers
+* Self sticking scotch strips
+* Plastic ties (azikonim)
 
 ## Planned procedure
 
