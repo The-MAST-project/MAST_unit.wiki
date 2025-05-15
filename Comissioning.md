@@ -13,6 +13,7 @@
 ### Stray light protection
 ### Camera placement (with gig)
 
+
 # mast00 assembly
 A MAST unit for testing; scheduled for May 26/27
 * in the WFAST dome
@@ -40,7 +41,7 @@ A MAST unit for testing; scheduled for May 26/27
     * USB 2.0 AtoB (x2)
   * Standa extension cable [**to be purchased**]
 * Tools:
-  * Allen keys
+  * Allen keys [**Tbar sets to be purchased**]
   * Duct tape
   * Masking tape + marker
 * Stickers
@@ -50,8 +51,8 @@ A MAST unit for testing; scheduled for May 26/27
 ## Planned procedure
 
 ### Preparations
-<!-- ![internal view](https://github.com/user-attachments/assets/0b07f0d6-ab1e-46ed-8d05-703119ee18e5) -->
 
+<!-- ![internal view](https://github.com/user-attachments/assets/0b07f0d6-ab1e-46ed-8d05-703119ee18e5) -->
 
 ### D-day (May 26/27)
 
