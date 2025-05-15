@@ -37,6 +37,8 @@ A MAST unit for testing; scheduled for May 26/27
     * USB3 5m (active)
 * Tools:
   * Allen keys
+  * Duct tape
+  * Masking tape + marker
 * Stickers
 * Self sticking scotch strips
 * Plastic ties (azikonim)
