@@ -15,7 +15,7 @@
 
 
 # mast00 assembly
-A MAST unit for testing; scheduled for May 26/27
+A MAST unit for testing in NS; scheduled for May 26-27
 * in the WFAST dome
 * on the WFAST pier (with adapter ring)
 
@@ -57,7 +57,8 @@ A MAST unit for testing; scheduled for May 26/27
 * Place cabinet for mast00 computer & power switch close to the pier.
 * Tidy the dome, making sure no unnecessary equipment is in the way.
 * Check communication.
-* Connectivity with the dome (necessary software on the mast00 computer etc...)
+* Connectivity with the dome (necessary software on the mast00 computer etc...).
+* Required software updates and cleaning of the mast00 computer.
 
 ### D-day (May 26/27)
 
