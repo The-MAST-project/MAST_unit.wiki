@@ -34,7 +34,7 @@ A MAST unit for testing in the FAST dome; scheduled for May 26/27)
 
 ### Preparations
 
-### Dday (May 26/27)
+### D-day (May 26/27)
 
 * Transport to NS
 * Removal of FAST telescope from the dome (in cage)
