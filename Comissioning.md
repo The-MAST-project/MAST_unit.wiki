@@ -25,8 +25,8 @@ A MAST unit for testing; scheduled for May 26/27
 ## Unit components (Checklist)
 
 * Pier-Mount adapter
-* Spare weights from mastw
 * Mount + OTA
+* Spare weights from mastw
 * Power switch (DLI)
 * Computer (fully installed) + power supply + electric cable
 * Monitor, keyboard, mouse
