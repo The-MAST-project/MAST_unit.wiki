@@ -16,19 +16,22 @@
 # mast00 assembly
 A MAST unit for testing in the FAST dome; scheduled for May 26/27)
 
-## Unit components
+## Unit components (Checklist)
 
 * Pier-Mount adapter
-* Mount, OTA
-* Power switch
+* Mount + OTA
+* Power switch (DLI)
 * Computer (fully installed) + power supply + electric cable
+* Monitor, keyboard, mouse
 * Focuser, Stage, FCU, Camera (Stage+FCU calibrated in advance)
 * Cables:
   * Electricity:
     * Power switch cable + 8 connecting cables
   * Communication:
   * USB:
+    * USB3 5m
 * Tools:
+  * Allen keys
 
 ## Planned procedure
 
@@ -38,6 +41,6 @@ A MAST unit for testing in the FAST dome; scheduled for May 26/27)
 
 * Transport to NS
 * Removal of FAST telescope from the dome (in cage)
-* Insertion of yellow cart into the dome, then 
-* On a flat level surface, balancing of the OTA, marking position on plate
+* Insertion of yellow cart into the dome, then Mount, then OTA (after its balancing outside)
+* On a flat level surface, balancing of the OTA (fully equipped besides cables), marking position on plate
 
