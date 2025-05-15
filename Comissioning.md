@@ -51,8 +51,13 @@ A MAST unit for testing; scheduled for May 26/27
 ## Planned procedure
 
 ### Preparations
-
 <!-- ![internal view](https://github.com/user-attachments/assets/0b07f0d6-ab1e-46ed-8d05-703119ee18e5) -->
+
+* Prepare WFAST OTA for lifting; prepare all WFAST components for transfer to WIS.
+* Place cabinet for mast00 computer & power switch close to the pier.
+* Tidy the dome, making sure no unnecessary equipment is in the way.
+* Check communication.
+* Connectivity with the dome (necessary software on the mast00 computer etc...)
 
 ### D-day (May 26/27)
 
