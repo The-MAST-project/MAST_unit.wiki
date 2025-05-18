@@ -68,7 +68,7 @@ A MAST unit for testing in NS; scheduled for May 26-27
 * Mount preparation (on the ground)
   * Slide the whole body against the base
     * Remove all bolts holding the mount body to the base.  Re-insert them after skipping one hole (see picture)
-    * Use ratchet with socket key.  Move all the way out (see picture below)
+    * Use ratchet with socket key (3/8 in.).  Move all the way out (see picture below)
 
 ![mount sliding dovetail positioning](https://github.com/user-attachments/assets/6bc7f815-d0f8-4525-8030-1b2b0578f46e)
 
