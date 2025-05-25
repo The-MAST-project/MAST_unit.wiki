@@ -82,7 +82,11 @@ A MAST unit for testing in NS; scheduled for May 26-27
 
 ![OTA balance point, on mount](https://github.com/user-attachments/assets/f189ca23-c762-4ee4-88cc-1209c5d4e8f9)
 
+8.5cm on mount side of the dovetail
+
 ![OTA balance point, on OTA](https://github.com/user-attachments/assets/929d43f2-4a11-4da4-819f-909bcdefe7ea)
+
+27.1 cm on OTA side of dovetail
 
 * Internal mount connections
 
