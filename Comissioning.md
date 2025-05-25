@@ -36,7 +36,7 @@ A MAST unit for testing in NS; scheduled for May 26-27
     * Power switch cable (x1) + connecting cables (US to IL) (x8)
     * 12V extension cables for camera (x2)
   * USB:
-    * USB3 5m (active) [**to be purchased**] (x1)
+    * USB3 5m (active) [**to be purchased**] (x1) (missing)
     * USB 3.0 AtoB (x2)
     * USB 2.0 AtoB (x2)
   * Standa extension cable [**to be purchased**]
