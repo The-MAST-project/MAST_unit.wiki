@@ -88,6 +88,8 @@ A MAST unit for testing in NS; scheduled for May 26-27
 
 27.1 cm on OTA side of dovetail
 
+* Pass all the cables through one side ONLY of the DEC passthrough hole
+
 * Internal mount connections
 
 ![mount connections](https://github.com/user-attachments/assets/188ce005-dcce-452c-a18c-ffe50d53fb85)
