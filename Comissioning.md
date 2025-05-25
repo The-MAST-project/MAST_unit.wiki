@@ -65,7 +65,7 @@ A MAST unit for testing in NS; scheduled for May 26-27
 * Transport to NS
 * Removal of FAST telescope from the dome (in cage)
 * Insertion of yellow cart into the dome, then Mount, then OTA (after its balancing outside)
-* Mount preparation (on the ground)
+* Mount preparation (on peer)
   * Slide the whole body against the base
     * Remove all bolts holding the mount body to the base.  Re-insert them after skipping one hole (see picture)
     * Use ratchet with socket key (3/8 in.).  Move all the way out (see picture below)
