@@ -6,6 +6,7 @@
 ### Balancing
 ### Cabling
 ### Motor tuning
+Perform a "thorough" motor tuning.  It takes about 1.5 hours.
 ### Polar alignment (PHD2)
 ### Pointing model
 ## FCU
@@ -35,10 +36,13 @@ A MAST unit for testing in NS; scheduled for May 26-27
   * Electricity:
     * Power switch cable (x1) + connecting cables (US to IL) (x8)
     * 12V extension cables for camera (x2)
+    * American cables to Israeli plug (TEKA)
   * USB:
     * USB3 5m (active) [**to be purchased**] (x1) (missing)
     * USB 3.0 AtoB (x2)
     * USB 2.0 AtoB (x2)
+    * USB 2/0 (AtoA) (x2) (5m)
+    * USB 2.0 HUB (at least 4 ports, powered)
   * Standa extension cable [**to be purchased**]
 * Tools:
   * Allen keys [**Tbar sets to be purchased**]
