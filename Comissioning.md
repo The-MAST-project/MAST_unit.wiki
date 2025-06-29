@@ -5,6 +5,11 @@
 ## Mount
 ### Balancing
 ### Cabling
+### Check screws are tight
+On **mast00** we encountered the following:
+* The L550 mount was shifted all the way towards the weights side, as expected.  We didn't have to ratchet it out at all.
+* It turned out that the 4 screws (on each side) that tighten the dove tail to the base were **loose**.  This was causing vibrations during motor tuning and probably during GOTOs.
+* **Important**: Check all possible screws on the mount base, internal and external
 ### Motor tuning
 Perform a "thorough" motor tuning.  It takes about 1.5 hours.
 ### Polar alignment (PHD2)
