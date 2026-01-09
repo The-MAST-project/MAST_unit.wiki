@@ -7,6 +7,11 @@ When installing a new FIFA, we must:
 > * "Apply".
 > * Test manually- home + zero, go to borders and verify it doesn't get stuck.
 > * "Save to Flash" (will remember these settings).
-* Update database (mast-wis-control --> mast --> units):
+* Update database (mast-wis-control --> mast --> units. define new variables with the correct type, for example object/int):
 > * mastw --> Acquisition --> rois --> fcu_v2
->> * 
+>> * sky_x = 4553, sky_y = 2731, height = 3000, width = 3000
+> * mastw --> Guiding --> rois --> fcu_v2
+>> * sky_x = 4553, sky_y = 2731, margin_horizontal = 0, margin_vertical = 0
+> * mastw --> stage --> presets
+>> * sky = 200000, spec = 300000
+> * **For fcu_v2: fiber_x is arbitrary. Choose X by location optical-axis in on-sky images. Lab calibration then give fiber_y, and the corresponding spec value.**
