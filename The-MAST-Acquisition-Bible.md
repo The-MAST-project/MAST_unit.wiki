@@ -43,7 +43,7 @@ When installing a new FIFA, we must:
 > * Set gain = 0.
 > * Open "Intensity Profile" --> "Cross" to mark the target pixel.
 * Restart Arie's code if needed.
-* Open Oren's Jupyter notebook in a new VS code window. Follow instructions.
+* Open "oren_notebook.ipynb" in a new VS code window. Follow instructions.
 > * Query target coordinates by nearby bright star.
 >> * WIS: 10th mag
 >> * NS: 12th mag
