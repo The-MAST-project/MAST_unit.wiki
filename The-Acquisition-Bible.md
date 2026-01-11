@@ -33,10 +33,16 @@ When installing a new FIFA, we must:
 >> * Give Oren the value of X0. Lab calibration gives a corresponding Y0 and stage value SPEC.
 >> * Set values in the database.
 # Beginning of Night
-* Start PHD2, verify the correct profile is loaded (bin1/bin2 and 16bpp).
+* Start PHD2.
 * Confirm database values.
 * Start MAST_unit in VS Code (Arie's code).
 * Focus the telescope.
+## Binning
+To switch between bin1/bin2:
+* Change PHD2 profile: disconnect equipment --> load profile at the top (bin1/bin2 and 16 bpp) --> reconnect equipment.
+* In database: set "mastxx --> PHD2 --> profile" to match chosen profile.
+* In database: set "mastXX --> acquisition --> binning" to either 1 or 2.
+* In database: set "mastXX --> guiding --> binning" to either 1 or 2.
 # Taking data
 * Open XIMEA CamTool:
 > * Set exposure time = 5 sec.
