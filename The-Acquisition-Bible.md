@@ -32,6 +32,7 @@ When installing a new FIFA, we must:
 >> * Since FIFA2 is fixed w.r.t the telescope, we need to "bring the fiber to the optical axis".
 >> * Give Oren the value of X0. Lab calibration gives a corresponding Y0 and stage value SPEC.
 >> * Set values in the database.
+* Perform guiding calibration through the PHD2 GUI (required every time guide camera is moved).
 # Beginning of Night
 * Start PHD2.
 * Confirm database values.
